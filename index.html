@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#ffffff">
 <title>Student Portal - Ideal Coaching Center</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -16,7 +16,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
 <style>
-* { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+* { font-family: 'Inter', 'Noto Sans Bengali', sans-serif; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
 body { overscroll-behavior-y: contain; padding-top: env(safe-area-inset-top); }
 input, select, textarea { font-size: 16px !important; }
@@ -86,6 +86,15 @@ input, select, textarea { font-size: 16px !important; }
 </div>
 </button>
 
+<!-- ✅ NEW: Leave / Late Application Button -->
+<button onclick="openRollModal('application')" class="card-hover bg-white rounded-xl p-5 border border-gray-200 active:border-pink-400 cursor-pointer text-left w-full fade-in">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-pink-50 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="calendar-clock" class="w-6 h-6 text-pink-600"></i></div>
+<div class="flex-1 min-w-0 text-left"><h3 class="text-base font-bold text-gray-900">Leave / Late</h3><p class="text-xs text-gray-500">Apply for leave or late adjustment</p></div>
+<i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+</div>
+</button>
+
 <a href="https://iccresult.pro.bd/" target="_blank" class="card-hover bg-white rounded-xl p-5 border border-gray-200 active:border-orange-400 cursor-pointer block fade-in">
 <div class="flex items-center gap-4">
 <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="award" class="w-6 h-6 text-orange-600"></i></div>
@@ -143,51 +152,26 @@ input, select, textarea { font-size: 16px !important; }
 <h3 class="text-lg font-bold" id="attName"></h3>
 <p class="text-slate-400 text-xs mt-1" id="attInfo"></p>
 </div>
-
-<!-- LAST ATTENDANCE STATUS -->
 <div id="lastAttCard" class="rounded-xl p-5 border-2 text-center fade-in">
 <div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="calendar-clock" class="w-5 h-5"></i><h4 class="text-xs font-bold uppercase tracking-wider" id="lastAttLabel">Last Attendance</h4></div>
 <p class="text-3xl sm:text-4xl font-black mb-0.5" id="lastAttStatus">-</p>
 <p class="text-xs font-medium" id="lastAttDate">-</p>
 </div>
-
-<!-- Stats - ✅ UPDATED: 5 cards including Leave -->
 <div class="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-4">
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in">
-<p class="text-2xl sm:text-3xl font-black text-emerald-600" id="attPresent">0</p>
-<p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Present</p>
+<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-2xl sm:text-3xl font-black text-emerald-600" id="attPresent">0</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Present</p></div>
+<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-2xl sm:text-3xl font-black text-amber-600" id="attLate">0</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Late</p></div>
+<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-2xl sm:text-3xl font-black text-red-600" id="attAbsent">0</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Absent</p></div>
+<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-2xl sm:text-3xl font-black text-purple-600" id="attLeave">0</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Leave</p></div>
+<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-2xl sm:text-3xl font-black text-slate-800" id="attRate">0%</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Rate</p></div>
 </div>
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in">
-<p class="text-2xl sm:text-3xl font-black text-amber-600" id="attLate">0</p>
-<p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Late</p>
-</div>
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in">
-<p class="text-2xl sm:text-3xl font-black text-red-600" id="attAbsent">0</p>
-<p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Absent</p>
-</div>
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in">
-<p class="text-2xl sm:text-3xl font-black text-purple-600" id="attLeave">0</p>
-<p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Leave</p>
-</div>
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in">
-<p class="text-2xl sm:text-3xl font-black text-slate-800" id="attRate">0%</p>
-<p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Rate</p>
-</div>
-</div>
-
-<!-- Monthly Summary -->
 <div class="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 fade-in">
 <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2 text-sm"><i data-lucide="calendar-range" class="w-4 h-4 text-slate-600"></i> Monthly Summary</h4>
 <div id="monthlySummary" class="space-y-3"></div>
 </div>
-
-<!-- Daily Grid -->
 <div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 fade-in">
 <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2 text-sm"><i data-lucide="layout-grid" class="w-4 h-4 text-slate-600"></i> Daily View</h4>
 <div class="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-10 gap-1.5 sm:gap-2" id="dailyGrid"></div>
 </div>
-
-<!-- Table -->
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden fade-in">
 <div class="overflow-x-auto scrollbar-hide -webkit-overflow-scrolling-touch">
 <table class="min-w-full text-sm">
@@ -217,58 +201,29 @@ input, select, textarea { font-size: 16px !important; }
 <h3 class="text-lg font-bold" id="payName"></h3>
 <p class="text-slate-400 text-xs mt-1 leading-relaxed" id="payInfo"></p>
 </div>
-
-<!-- Cycle Not Started Banner -->
 <div id="cycleNotStartedBanner" class="hidden bg-blue-50 border-2 border-blue-200 rounded-xl p-4 text-center fade-in">
 <div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="info" class="w-4 h-4 text-blue-600"></i><h4 class="font-bold text-blue-700 text-sm">Cycle Not Started</h4></div>
 <p class="text-xs text-blue-600" id="cycleStartInfo"></p>
 </div>
-
-<!-- ✅ UPDATED: Payment Stats with Penalty, Due, Total to Pay -->
 <div class="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4">
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in">
-<p class="text-xl sm:text-2xl font-black text-emerald-600" id="payTotal">৳0</p>
-<p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Total Paid</p>
+<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-xl sm:text-2xl font-black text-emerald-600" id="payTotal">৳0</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Total Paid</p></div>
+<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-xl sm:text-2xl font-black text-blue-600" id="payMonthly">৳0</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Monthly Fee</p></div>
+<div class="rounded-xl p-3 sm:p-4 text-center border-2" id="payStatusCard"><p class="text-xl sm:text-2xl font-black" id="payStatus">-</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">This Month</p></div>
 </div>
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in">
-<p class="text-xl sm:text-2xl font-black text-blue-600" id="payMonthly">৳0</p>
-<p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Monthly Fee</p>
-</div>
-<div class="rounded-xl p-3 sm:p-4 text-center border-2" id="payStatusCard">
-<p class="text-xl sm:text-2xl font-black" id="payStatus">-</p>
-<p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">This Month</p>
-</div>
-</div>
-
-<!-- ✅ NEW: Penalty, Due, Total to Pay Cards -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-4">
 <div class="bg-white border-2 border-rose-200 rounded-xl p-4 sm:p-5 text-center fade-in">
-<div class="flex items-center justify-center gap-2 mb-1">
-<i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i>
-<p class="text-[10px] sm:text-xs text-rose-500 font-bold uppercase">Total Penalty</p>
-</div>
-<p class="text-2xl sm:text-3xl font-black text-rose-600" id="payPenalty">৳0</p>
-<p class="text-[10px] text-gray-400 mt-1">Accumulated fines</p>
+<div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i><p class="text-[10px] sm:text-xs text-rose-500 font-bold uppercase">Total Penalty</p></div>
+<p class="text-2xl sm:text-3xl font-black text-rose-600" id="payPenalty">৳0</p><p class="text-[10px] text-gray-400 mt-1">Accumulated fines</p>
 </div>
 <div class="bg-white border-2 border-amber-200 rounded-xl p-4 sm:p-5 text-center fade-in">
-<div class="flex items-center justify-center gap-2 mb-1">
-<i data-lucide="trending-down" class="w-4 h-4 text-amber-500"></i>
-<p class="text-[10px] sm:text-xs text-amber-500 font-bold uppercase">Total Due</p>
-</div>
-<p class="text-2xl sm:text-3xl font-black text-amber-600" id="payDue">৳0</p>
-<p class="text-[10px] text-gray-400 mt-1">Previous + current dues</p>
+<div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="trending-down" class="w-4 h-4 text-amber-500"></i><p class="text-[10px] sm:text-xs text-amber-500 font-bold uppercase">Total Due</p></div>
+<p class="text-2xl sm:text-3xl font-black text-amber-600" id="payDue">৳0</p><p class="text-[10px] text-gray-400 mt-1">Previous + current dues</p>
 </div>
 <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl p-4 sm:p-5 text-center text-white fade-in">
-<div class="flex items-center justify-center gap-2 mb-1">
-<i data-lucide="receipt" class="w-4 h-4 text-indigo-300"></i>
-<p class="text-[10px] sm:text-xs text-indigo-300 font-bold uppercase">Total to Pay</p>
-</div>
-<p class="text-2xl sm:text-3xl font-black text-white" id="payTotalToPay">৳0</p>
-<p class="text-[10px] text-slate-300 mt-1">Current month + all dues</p>
+<div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="receipt" class="w-4 h-4 text-indigo-300"></i><p class="text-[10px] sm:text-xs text-indigo-300 font-bold uppercase">Total to Pay</p></div>
+<p class="text-2xl sm:text-3xl font-black text-white" id="payTotalToPay">৳0</p><p class="text-[10px] text-slate-300 mt-1">Current month + all dues</p>
 </div>
 </div>
-
-<!-- Payment Table -->
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden fade-in">
 <div class="overflow-x-auto scrollbar-hide -webkit-overflow-scrolling-touch">
 <table class="min-w-full text-sm">
@@ -283,6 +238,107 @@ input, select, textarea { font-size: 16px !important; }
 </table>
 </div>
 </div>
+</div>
+</div>
+
+<!-- ✅ NEW: APPLICATION PAGE (Leave / Late) ===== -->
+<div id="applicationPage" class="hidden flex-grow flex-col">
+<div class="bg-white border-b sticky top-[57px] z-30">
+<div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+<button onclick="goHome()" class="flex items-center gap-1 text-gray-600 font-semibold min-h-[40px] px-2 -ml-2"><i data-lucide="chevron-left" class="w-6 h-6"></i> <span class="text-sm">Back</span></button>
+<h2 class="text-base font-bold text-gray-900">Leave / Late Applications</h2>
+</div>
+</div>
+<div class="max-w-5xl mx-auto px-4 py-4 sm:py-6 space-y-4 flex-grow">
+    <!-- Student Info -->
+    <div class="bg-slate-900 rounded-xl p-4 sm:p-5 text-white fade-in">
+        <h3 class="text-lg font-bold" id="appName"></h3>
+        <p class="text-slate-400 text-xs mt-1" id="appInfo"></p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <button onclick="showLeaveForm()" class="card-hover bg-gradient-to-br from-blue-500 to-blue-600 text-white p-5 rounded-xl shadow-md transition flex flex-col items-start gap-3">
+            <div class="flex items-center gap-3">
+                <i data-lucide="calendar-x" class="w-8 h-8"></i>
+                <h3 class="text-lg font-bold">Apply for Leave</h3>
+            </div>
+            <p class="text-blue-100 text-sm">Request leave for a specific date</p>
+        </button>
+
+        <button onclick="showLateForm()" class="card-hover bg-gradient-to-br from-amber-500 to-orange-500 text-white p-5 rounded-xl shadow-md transition flex flex-col items-start gap-3">
+            <div class="flex items-center gap-3">
+                <i data-lucide="clock" class="w-8 h-8"></i>
+                <h3 class="text-lg font-bold">Apply for Late</h3>
+            </div>
+            <p class="text-amber-100 text-sm">Request late attendance adjustment</p>
+        </button>
+    </div>
+
+    <!-- Leave Form -->
+    <div id="leaveForm" class="hidden bg-white p-5 sm:p-6 rounded-xl shadow-sm border border-gray-200 fade-in">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                <i data-lucide="calendar-x" class="w-5 h-5 text-blue-600"></i> Apply for Leave
+            </h3>
+            <button onclick="hideAppForms()" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="w-6 h-6"></i></button>
+        </div>
+        <form id="leaveApplicationForm" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-1 text-gray-700">Date <span class="text-red-500">*</span></label>
+                <input type="date" id="leaveDate" required class="w-full border border-gray-300 px-3 py-2.5 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-base">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1 text-gray-700">Reason <span class="text-red-500">*</span></label>
+                <textarea id="leaveReason" required rows="4" class="w-full border border-gray-300 px-3 py-2.5 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-base" placeholder="Please provide a detailed reason for your leave..."></textarea>
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1 text-gray-700">Additional Notes (Optional)</label>
+                <input type="text" id="leaveNotes" class="w-full border border-gray-300 px-3 py-2.5 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-base" placeholder="Any additional information...">
+            </div>
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 rounded-lg transition">Submit Leave Application</button>
+        </form>
+    </div>
+
+    <!-- Late Form -->
+    <div id="lateForm" class="hidden bg-white p-5 sm:p-6 rounded-xl shadow-sm border border-gray-200 fade-in">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                <i data-lucide="clock" class="w-5 h-5 text-amber-600"></i> Apply for Late Adjustment
+            </h3>
+            <button onclick="hideAppForms()" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="w-6 h-6"></i></button>
+        </div>
+        <form id="lateApplicationForm" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-1 text-gray-700">Date <span class="text-red-500">*</span></label>
+                <input type="date" id="lateDate" required class="w-full border border-gray-300 px-3 py-2.5 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-base">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1 text-gray-700">Reason for Being Late <span class="text-red-500">*</span></label>
+                <textarea id="lateReason" required rows="4" class="w-full border border-gray-300 px-3 py-2.5 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-base" placeholder="Please explain why you were late..."></textarea>
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1 text-gray-700">Additional Notes (Optional)</label>
+                <input type="text" id="lateNotes" class="w-full border border-gray-300 px-3 py-2.5 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-base" placeholder="Any additional information...">
+            </div>
+            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-semibold py-3 rounded-lg transition">Submit Late Application</button>
+        </form>
+    </div>
+
+    <!-- History Section -->
+    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden fade-in">
+        <div class="p-4 sm:p-5 border-b border-gray-100 flex items-center justify-between">
+            <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                <i data-lucide="history" class="w-5 h-5 text-indigo-600"></i> Application History
+            </h3>
+            <button onclick="loadAppHistory()" class="text-indigo-600 text-sm font-semibold hover:text-indigo-700 flex items-center gap-1">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i> Refresh
+            </button>
+        </div>
+        <div id="historyList" class="divide-y divide-gray-100">
+            <div class="text-center py-8 text-gray-400 text-sm">Click refresh to load history</div>
+        </div>
+    </div>
 </div>
 </div>
 
@@ -326,7 +382,13 @@ function openRollModal(action) {
     pendingAction = action;
     document.getElementById('rollInput').value = '';
     document.getElementById('modalError').classList.add('hidden');
-    document.getElementById('modalTitle').textContent = action === 'attendance' ? 'View Attendance' : 'View Payments';
+    
+    let title = 'Enter Roll';
+    if (action === 'attendance') title = 'View Attendance';
+    else if (action === 'payment') title = 'View Payments';
+    else if (action === 'application') title = 'Apply for Leave / Late';
+    
+    document.getElementById('modalTitle').textContent = title;
     const modal = document.getElementById('rollModal');
     modal.classList.remove('hidden');
     modal.classList.add('flex');
@@ -368,11 +430,11 @@ async function submitRoll() {
         currentStudent = { roll: roll, ...doc.data() };
         const action = pendingAction;
         pendingAction = '';
-
         closeModal();
 
         if (action === 'attendance') await showAttendancePage();
         else if (action === 'payment') await showPaymentPage();
+        else if (action === 'application') await showApplicationPage();
 
     } catch (err) {
         errEl.textContent = 'Error: ' + err.message;
@@ -389,6 +451,8 @@ function goHome() {
     document.getElementById('attendancePage').classList.remove('flex');
     document.getElementById('paymentPage').style.display = 'none';
     document.getElementById('paymentPage').classList.remove('flex');
+    document.getElementById('applicationPage').style.display = 'none';
+    document.getElementById('applicationPage').classList.remove('flex');
     currentStudent = null; attRecords = []; payRecords = [];
     window.scrollTo(0, 0);
 }
@@ -421,7 +485,6 @@ function isCycleStarted(student) {
     return startDate <= today;
 }
 
-// ✅ NEW: Calculate expected tuition from cycle start to target month
 function calculateExpectedTuition(student, targetMonth, adjustmentsMap) {
     const fee = getMonthlyFee(student);
     const startDate = new Date(student.startDate || student.joiningDate);
@@ -435,8 +498,6 @@ function calculateExpectedTuition(student, targetMonth, adjustmentsMap) {
         const cy = current.getFullYear(), cm = current.getMonth();
         const mStr = `${cy}-${String(cm + 1).padStart(2, '0')}`;
         const adj = adjustmentsMap[mStr];
-        
-        // Check if cycle started for this month
         const cycleDay = startDate.getDate();
         const cycleDateThisMonth = new Date(cy, cm, cycleDay);
         cycleDateThisMonth.setHours(0,0,0,0);
@@ -462,7 +523,6 @@ function calculateExpectedTuition(student, targetMonth, adjustmentsMap) {
     return expected;
 }
 
-// ✅ NEW: Calculate current month bill
 function calculateCurrentMonthBill(student, targetMonth, adjustmentsMap) {
     const fee = getMonthlyFee(student);
     const startDate = new Date(student.startDate || student.joiningDate);
@@ -473,7 +533,6 @@ function calculateCurrentMonthBill(student, targetMonth, adjustmentsMap) {
     cycleDateThisMonth.setHours(0,0,0,0);
     
     if (today < cycleDateThisMonth) return 0;
-    
     const joinDate = new Date(student.startDate || student.joiningDate);
     if (joinDate > new Date(y, m - 1, 1)) return 0;
     
@@ -493,6 +552,8 @@ async function showAttendancePage() {
     document.getElementById('homePage').style.display = 'none';
     document.getElementById('paymentPage').style.display = 'none';
     document.getElementById('paymentPage').classList.remove('flex');
+    document.getElementById('applicationPage').style.display = 'none';
+    document.getElementById('applicationPage').classList.remove('flex');
     document.getElementById('attendancePage').style.display = 'flex';
     document.getElementById('attendancePage').classList.add('flex');
     window.scrollTo(0, 0);
@@ -544,7 +605,6 @@ function renderLastAttendance() {
         dateEl.textContent = formattedDate;
         dateEl.className = 'text-xs font-medium text-amber-600';
     } else if (lastRecord.status === 'Leave') {
-        // ✅ NEW: Leave status
         card.className = 'rounded-xl p-5 border-2 text-center bg-purple-50 border-purple-200 fade-in';
         statusEl.textContent = '🏖️ LEAVE';
         statusEl.className = 'text-3xl sm:text-4xl font-black mb-1 text-purple-600';
@@ -566,7 +626,6 @@ function renderAttendance() {
     const absents = attRecords.filter(r => r.status === 'Absent').length;
     const leaves = attRecords.filter(r => r.status === 'Leave').length;
     
-    // ✅ UPDATED: Rate calculation excluding Leave
     const effectiveDays = total - leaves;
     const rate = effectiveDays > 0 ? (((presents + lates) / effectiveDays) * 100).toFixed(1) : '0.0';
 
@@ -579,7 +638,6 @@ function renderAttendance() {
     renderLastAttendance();
     renderMonthlySummary();
 
-    // Daily Grid
     const grid = document.getElementById('dailyGrid');
     grid.innerHTML = '';
     attRecords.slice(0, 30).forEach(r => {
@@ -593,7 +651,6 @@ function renderAttendance() {
     });
     if (attRecords.length === 0) grid.innerHTML = '<p class="col-span-full text-center text-gray-400 py-6 text-sm">No records.</p>';
 
-    // Table
     const table = document.getElementById('attTable');
     table.innerHTML = '';
     attRecords.forEach(r => {
@@ -641,13 +698,15 @@ function renderMonthlySummary() {
 }
 
 // ==========================================
-// PAYMENT PAGE - ✅ UPDATED with Penalty, Due, Total to Pay
+// PAYMENT PAGE
 // ==========================================
 async function showPaymentPage() {
     showLoading();
     document.getElementById('homePage').style.display = 'none';
     document.getElementById('attendancePage').style.display = 'none';
     document.getElementById('attendancePage').classList.remove('flex');
+    document.getElementById('applicationPage').style.display = 'none';
+    document.getElementById('applicationPage').classList.remove('flex');
     document.getElementById('paymentPage').style.display = 'flex';
     document.getElementById('paymentPage').classList.add('flex');
     window.scrollTo(0, 0);
@@ -671,15 +730,12 @@ async function showPaymentPage() {
 
     try {
         const curMonth = new Date().toISOString().substring(0, 7);
-        
-        // Fetch all data in parallel
         const [paySnap, penSnap, adjSnap] = await Promise.all([
             db.collection('payments').where('roll', '==', currentStudent.roll).get(),
             db.collection('penalties').where('roll', '==', currentStudent.roll).get(),
             db.collection('adjustments').where('roll', '==', currentStudent.roll).get()
         ]);
 
-        // Payments
         payRecords = [];
         let totalPaid = 0;
         paySnap.forEach(d => { 
@@ -689,7 +745,6 @@ async function showPaymentPage() {
         });
         payRecords.sort((a, b) => (b.paymentDate || '').localeCompare(a.paymentDate || ''));
 
-        // Penalties - calculate total due
         let totalPenaltyAmount = 0;
         let totalPenaltyDue = 0;
         penSnap.forEach(d => {
@@ -702,32 +757,23 @@ async function showPaymentPage() {
             totalPenaltyDue += Math.max(0, due);
         });
 
-        // Adjustments map
         const adjustmentsMap = {};
         adjSnap.forEach(d => {
             const data = d.data();
             adjustmentsMap[data.month] = data;
         });
 
-        // Calculate expected tuition (accumulated dues)
         const expectedTuition = calculateExpectedTuition(currentStudent, curMonth, adjustmentsMap);
         const currentMonthBill = calculateCurrentMonthBill(currentStudent, curMonth, adjustmentsMap);
-        
-        // Total Due = Expected Tuition + Penalty Due - Total Paid
         const totalDue = expectedTuition + totalPenaltyDue - totalPaid;
-        
-        // Total to Pay = Current Month Bill + Previous Due + Penalty Due
-        // Previous Due = Expected Tuition - Current Month Bill - Total Paid
         const previousDue = expectedTuition - currentMonthBill - totalPaid;
         const totalToPay = currentMonthBill + Math.max(0, previousDue) + totalPenaltyDue;
 
-        // Update UI
         document.getElementById('payTotal').textContent = '৳' + totalPaid.toLocaleString();
         document.getElementById('payPenalty').textContent = '৳' + totalPenaltyDue.toLocaleString();
         document.getElementById('payDue').textContent = '৳' + Math.max(0, totalDue).toLocaleString();
         document.getElementById('payTotalToPay').textContent = '৳' + Math.max(0, totalToPay).toLocaleString();
 
-        // This month status
         const monthPayments = payRecords.filter(p => p.month === curMonth);
         const monthPaid = monthPayments.reduce((s, p) => s + (p.amount || 0), 0);
 
@@ -787,6 +833,202 @@ function renderPayments() {
         else if (p.status === 'Unpaid') { statusText = 'Unpaid'; badge = 'bg-red-100 text-red-700'; }
         payTableEl.innerHTML += '<tr><td class="px-4 py-3 font-medium text-gray-800 whitespace-nowrap">' + (p.month || 'N/A') + '</td><td class="px-4 py-3 text-gray-500 whitespace-nowrap">' + fDate + '</td><td class="px-4 py-3 text-center font-bold text-gray-900 whitespace-nowrap">৳' + (p.amount || 0).toLocaleString() + '</td><td class="px-4 py-3 text-gray-500 whitespace-nowrap hidden sm:table-cell">' + (p.feeType || 'Tuition') + '</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-1 text-[10px] sm:text-xs font-bold rounded-full ' + badge + ' whitespace-nowrap">' + statusText + '</span></td></tr>';
     });
+}
+
+// ==========================================
+// ✅ NEW: APPLICATION PAGE (Leave / Late)
+// ==========================================
+async function showApplicationPage() {
+    showLoading();
+    document.getElementById('homePage').style.display = 'none';
+    document.getElementById('attendancePage').style.display = 'none';
+    document.getElementById('attendancePage').classList.remove('flex');
+    document.getElementById('paymentPage').style.display = 'none';
+    document.getElementById('paymentPage').classList.remove('flex');
+    document.getElementById('applicationPage').style.display = 'flex';
+    document.getElementById('applicationPage').classList.add('flex');
+    window.scrollTo(0, 0);
+
+    document.getElementById('appName').textContent = currentStudent.name;
+    document.getElementById('appInfo').textContent = 'Roll: ' + currentStudent.roll + ' | ' + currentStudent.session;
+
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('leaveDate').value = today;
+    document.getElementById('lateDate').value = today;
+
+    hideAppForms();
+    loadAppHistory();
+    
+    hideLoading();
+    lucide.createIcons();
+}
+
+function showLeaveForm() {
+    hideAppForms();
+    document.getElementById('leaveForm').classList.remove('hidden');
+    lucide.createIcons();
+}
+
+function showLateForm() {
+    hideAppForms();
+    document.getElementById('lateForm').classList.remove('hidden');
+    lucide.createIcons();
+}
+
+function hideAppForms() {
+    document.getElementById('leaveForm').classList.add('hidden');
+    document.getElementById('lateForm').classList.add('hidden');
+}
+
+// Leave Application Submit
+document.getElementById('leaveApplicationForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const date = document.getElementById('leaveDate').value;
+    const reason = document.getElementById('leaveReason').value.trim();
+    const notes = document.getElementById('leaveNotes').value.trim();
+
+    if (!date || !reason) {
+        alert("Please fill all required fields");
+        return;
+    }
+
+    try {
+        showLoading();
+        const requestId = `LEAVE_${currentStudent.roll}_${date}_${Date.now()}`;
+        await db.collection('leaveLateRequests').doc(requestId).set({
+            id: requestId,
+            roll: currentStudent.roll,
+            name: currentStudent.name,
+            session: currentStudent.session,
+            type: 'leave',
+            date: date,
+            reason: reason,
+            notes: notes,
+            status: 'pending',
+            appliedAt: firebase.firestore.FieldValue.serverTimestamp(),
+            handledAt: null,
+            handledBy: null
+        });
+
+        alert("✅ Leave application submitted successfully!\n\nYour request is pending admin approval.\nYou will be notified once it's reviewed.");
+        document.getElementById('leaveApplicationForm').reset();
+        document.getElementById('leaveDate').value = new Date().toISOString().split('T')[0];
+        hideAppForms();
+        loadAppHistory();
+    } catch (error) {
+        alert("Error submitting application: " + error.message);
+    } finally {
+        hideLoading();
+    }
+});
+
+// Late Application Submit
+document.getElementById('lateApplicationForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const date = document.getElementById('lateDate').value;
+    const reason = document.getElementById('lateReason').value.trim();
+    const notes = document.getElementById('lateNotes').value.trim();
+
+    if (!date || !reason) {
+        alert("Please fill all required fields");
+        return;
+    }
+
+    try {
+        showLoading();
+        const requestId = `LATE_${currentStudent.roll}_${date}_${Date.now()}`;
+        await db.collection('leaveLateRequests').doc(requestId).set({
+            id: requestId,
+            roll: currentStudent.roll,
+            name: currentStudent.name,
+            session: currentStudent.session,
+            type: 'late',
+            date: date,
+            reason: reason,
+            notes: notes,
+            status: 'pending',
+            appliedAt: firebase.firestore.FieldValue.serverTimestamp(),
+            handledAt: null,
+            handledBy: null
+        });
+
+        alert("✅ Late application submitted successfully!\n\nYour request is pending admin approval.\nIf approved, your attendance will be marked as Present.");
+        document.getElementById('lateApplicationForm').reset();
+        document.getElementById('lateDate').value = new Date().toISOString().split('T')[0];
+        hideAppForms();
+        loadAppHistory();
+    } catch (error) {
+        alert("Error submitting application: " + error.message);
+    } finally {
+        hideLoading();
+    }
+});
+
+// Load Application History
+async function loadAppHistory() {
+    const historyList = document.getElementById('historyList');
+    historyList.innerHTML = '<div class="text-center py-8 text-gray-400 text-sm flex items-center justify-center gap-2"><div class="w-4 h-4 border-2 border-gray-300 border-t-gray-600 rounded-full spinner"></div> Loading...</div>';
+
+    try {
+        const snapshot = await db.collection('leaveLateRequests')
+            .where('roll', '==', currentStudent.roll)
+            .orderBy('appliedAt', 'desc')
+            .limit(20)
+            .get();
+
+        if (snapshot.empty) {
+            historyList.innerHTML = '<div class="text-center py-8 text-gray-400 text-sm">No applications found</div>';
+            return;
+        }
+
+        let html = '';
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            const appliedDate = data.appliedAt ? new Date(data.appliedAt.toDate()).toLocaleDateString('en-GB') : 'N/A';
+            const handledDate = data.handledAt ? new Date(data.handledAt.toDate()).toLocaleDateString('en-GB') : '-';
+
+            let statusClass = 'bg-gray-100 text-gray-700';
+            if (data.status === 'pending') statusClass = 'bg-amber-100 text-amber-700';
+            else if (data.status === 'approved') statusClass = 'bg-emerald-100 text-emerald-700';
+            else if (data.status === 'rejected') statusClass = 'bg-red-100 text-red-700';
+
+            const icon = data.type === 'leave' ? 'calendar-x' : 'clock';
+            const typeColor = data.type === 'leave' ? 'text-blue-600' : 'text-amber-600';
+            const typeLabel = data.type === 'leave' ? 'Leave' : 'Late';
+
+            html += `
+            <div class="p-4 sm:p-5 hover:bg-gray-50 transition">
+                <div class="flex items-start justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="${icon}" class="w-5 h-5 ${typeColor}"></i>
+                        <span class="font-bold text-gray-800 capitalize">${typeLabel} Application</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase ${statusClass}">${data.status}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-sm mb-2">
+                    <div><span class="text-gray-500 text-xs uppercase font-bold">Date:</span> <span class="font-semibold text-gray-800">${data.date}</span></div>
+                    <div><span class="text-gray-500 text-xs uppercase font-bold">Applied:</span> <span class="font-semibold text-gray-800">${appliedDate}</span></div>
+                </div>
+                <div class="text-sm mb-2">
+                    <span class="text-gray-500 text-xs uppercase font-bold">Reason:</span>
+                    <p class="text-gray-700 mt-1 leading-relaxed">${data.reason}</p>
+                </div>
+                ${data.notes ? `<div class="text-sm mb-2"><span class="text-gray-500 text-xs uppercase font-bold">Notes:</span> <span class="text-gray-700">${data.notes}</span></div>` : ''}
+                ${data.status !== 'pending' ? `
+                <div class="text-xs text-gray-500 pt-2 border-t border-gray-100 mt-2">
+                    <span>Handled on: ${handledDate}</span>
+                    ${data.handledBy ? `<span class="ml-2 font-medium">by ${data.handledBy}</span>` : ''}
+                </div>
+                ` : ''}
+            </div>
+            `;
+        });
+
+        historyList.innerHTML = html;
+        lucide.createIcons();
+    } catch (error) {
+        historyList.innerHTML = `<div class="text-center py-8 text-red-500 text-sm">Error loading history: ${error.message}</div>`;
+    }
 }
 
 // ==========================================
