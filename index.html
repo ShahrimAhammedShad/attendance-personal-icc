@@ -31,6 +31,7 @@ input, select, textarea { font-size: 16px !important; }
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 .safe-bottom { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+.step-hidden { display: none !important; }
 </style>
 </head>
 <body class="bg-gray-50 min-h-full flex flex-col">
@@ -69,13 +70,19 @@ input, select, textarea { font-size: 16px !important; }
     </div>
 </div>
 
-<!-- ===== SET PASSWORD MODAL (STUDENT) ===== -->
+<!-- ===== TWO-STEP PASSWORD SETUP MODAL ===== -->
 <div id="setPasswordModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-6 slide-up max-h-[90vh] overflow-y-auto">
         <div class="flex justify-between items-center mb-4">
-            <h3 class="text-lg font-bold text-gray-900">Create Password</h3>
+            <h3 class="text-lg font-bold text-gray-900">Account Setup</h3>
             <button onclick="closeSetPasswordModal()" class="text-gray-400 p-2 hover:bg-gray-100 rounded-full transition"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
+
+        <div class="flex items-center gap-2 mb-5">
+            <div id="step1Indicator" class="flex-1 h-1.5 bg-indigo-600 rounded-full transition-all"></div>
+            <div id="step2Indicator" class="flex-1 h-1.5 bg-gray-200 rounded-full transition-all"></div>
+        </div>
+        <p class="text-xs text-gray-500 mb-4 font-medium">Step <span id="currentStepNum">1</span> of 2</p>
         
         <div class="mb-4 p-4 bg-blue-50 rounded-lg border border-blue-100">
             <p class="text-sm font-bold text-blue-800 mb-3" id="setPassStudentName">Student Name</p>
@@ -88,44 +95,86 @@ input, select, textarea { font-size: 16px !important; }
             </div>
         </div>
 
-        <div class="space-y-3">
-            <div>
-                <label class="block text-xs font-bold text-gray-700 mb-1">New Password <span class="text-red-500">*</span></label>
-                <input type="password" id="setPassNew" class="w-full px-3 h-10 border border-gray-300 rounded-lg text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" placeholder="Enter new password">
+        <!-- STEP 1: Phone Verification -->
+        <div id="step1Content">
+            <div class="mb-4 p-3 bg-amber-50 rounded-lg border border-amber-200">
+                <div class="flex items-start gap-2 mb-2">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"></i>
+                    <div class="text-xs text-amber-800 leading-relaxed">
+                        <p class="font-bold mb-1">Identity Verification / পরিচয় যাচাই</p>
+                        <p class="text-[11px]">
+                            ভেরিফিকেশনের জন্য আপনার বাবা-মায়ের, বা অভিভাবকের রেজিস্টার্ড ফোন নম্বরের শেষ ৫টি সংখ্যা দিন।
+                        </p>
+                    </div>
+                </div>
+                <input type="text" id="setPassPhoneVerify" maxlength="20" class="w-full px-3 h-10 border border-amber-300 rounded-lg text-sm font-mono outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-100 bg-white" placeholder="e.g., 45678">
             </div>
-            <div>
-                <label class="block text-xs font-bold text-gray-700 mb-1">Confirm Password <span class="text-red-500">*</span></label>
-                <input type="password" id="setPassConfirm" class="w-full px-3 h-10 border border-gray-300 rounded-lg text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" placeholder="Confirm new password">
-            </div>
-            <p id="setPassError" class="text-red-500 text-xs hidden font-medium text-center"></p>
-            <button id="setPassSubmitBtn" onclick="submitSetPassword()" class="w-full h-11 bg-indigo-600 active:bg-indigo-700 text-white rounded-lg font-bold transition shadow-lg flex items-center justify-center gap-2 text-sm">
-                <span>Set Password & Login</span>
+
+            <p id="step1Error" class="text-red-500 text-xs hidden font-medium text-center mb-3"></p>
+            
+            <button id="step1Btn" onclick="verifyPhoneAndProceed()" class="w-full h-11 bg-indigo-600 active:bg-indigo-700 text-white rounded-lg font-bold transition shadow-lg flex items-center justify-center gap-2 text-sm">
+                <span>Verify & Continue</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
+        </div>
+
+        <!-- STEP 2: Password Creation -->
+        <div id="step2Content" class="step-hidden">
+            <div class="mb-4 p-3 bg-emerald-50 rounded-lg border border-emerald-200 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0"></i>
+                <p class="text-xs text-emerald-800 font-semibold">Identity verified successfully! Now create your password.</p>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">New Password <span class="text-red-500">*</span></label>
+                    <input type="password" id="setPassNew" class="w-full px-3 h-10 border border-gray-300 rounded-lg text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" placeholder="Enter new password (min 4 chars)">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">Confirm Password <span class="text-red-500">*</span></label>
+                    <input type="password" id="setPassConfirm" class="w-full px-3 h-10 border border-gray-300 rounded-lg text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" placeholder="Confirm new password">
+                </div>
+                <p id="step2Error" class="text-red-500 text-xs hidden font-medium text-center"></p>
+                
+                <div class="flex gap-2">
+                    <button onclick="goBackToStep1()" class="flex-1 h-11 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-bold transition text-sm flex items-center justify-center gap-1">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Back</span>
+                    </button>
+                    <button id="step2Btn" onclick="saveNewPassword()" class="flex-[2] h-11 bg-indigo-600 active:bg-indigo-700 text-white rounded-lg font-bold transition shadow-lg flex items-center justify-center gap-2 text-sm">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                        <span>Set Password & Login</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
-<!-- ===== ADMIN EDIT PASSWORD MODAL ===== -->
+<!-- ===== ADMIN RESET PASSWORD MODAL ===== -->
 <div id="adminEditModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-6 slide-up">
         <div class="flex justify-between items-center mb-4">
-            <h3 class="text-lg font-bold text-gray-900">Edit Student Password</h3>
+            <h3 class="text-lg font-bold text-gray-900">Reset Student Password</h3>
             <button onclick="closeAdminEditModal()" class="text-gray-400 p-2 hover:bg-gray-100 rounded-full transition"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div class="mb-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
             <p class="text-sm font-bold text-gray-800" id="adminEditStudentName">Student Name</p>
             <p class="text-xs text-gray-500">Roll: <span id="adminEditStudentRoll" class="font-mono font-bold"></span></p>
         </div>
-        <div class="space-y-3">
-            <div>
-                <label class="block text-xs font-bold text-gray-700 mb-1">New Password <span class="text-red-500">*</span></label>
-                <input type="text" id="adminNewPass" class="w-full px-3 h-10 border border-gray-300 rounded-lg text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" placeholder="Enter new password">
+        <div class="p-3 bg-amber-50 rounded-lg border border-amber-200 mb-4">
+            <div class="flex items-start gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"></i>
+                <p class="text-xs text-amber-800 leading-relaxed">
+                    Resetting the password will remove the current password. The student will need to verify their identity again and set a new password on their next login.
+                </p>
             </div>
-            <p id="adminEditError" class="text-red-500 text-xs hidden font-medium text-center"></p>
-            <button onclick="saveAdminEdit()" class="w-full h-11 bg-indigo-600 active:bg-indigo-700 text-white rounded-lg font-bold transition shadow-lg text-sm">
-                Update Password
-            </button>
         </div>
+        <p id="adminEditError" class="text-red-500 text-xs hidden font-medium text-center mb-3"></p>
+        <button onclick="confirmAdminReset()" class="w-full h-11 bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white rounded-lg font-bold transition shadow-lg text-sm flex items-center justify-center gap-2">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>Reset Password</span>
+        </button>
     </div>
 </div>
 
@@ -157,13 +206,11 @@ input, select, textarea { font-size: 16px !important; }
     </header>
 
     <div class="max-w-5xl mx-auto px-4 py-6 space-y-6 flex-grow pb-24">
-        <!-- Welcome Banner -->
         <div class="bg-gradient-to-r from-indigo-600 to-blue-600 rounded-2xl p-6 text-white shadow-lg shadow-indigo-200 fade-in">
             <h2 class="text-2xl font-bold mb-1" id="dashWelcomeName">Welcome!</h2>
             <p class="text-indigo-100 text-sm">Here is your academic and financial overview.</p>
         </div>
 
-        <!-- Quick Actions - উপরে আনা হয়েছে -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 fade-in">
             <button onclick="showFullView('application')" class="bg-white border border-gray-200 hover:border-pink-400 active:bg-pink-50 rounded-xl p-4 flex flex-col items-center gap-2 transition">
                 <i data-lucide="calendar-clock" class="w-6 h-6 text-pink-600"></i>
@@ -183,7 +230,6 @@ input, select, textarea { font-size: 16px !important; }
             </a>
         </div>
 
-        <!-- Stats Grid -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 fade-in">
             <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
                 <div class="flex items-center gap-2 mb-2">
@@ -219,7 +265,6 @@ input, select, textarea { font-size: 16px !important; }
             </div>
         </div>
 
-        <!-- Main Content Split -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 fade-in">
             <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
                 <div class="p-4 border-b border-gray-100 flex items-center justify-between">
@@ -445,6 +490,7 @@ let currentStudent = null;
 let attRecords = [];
 let payRecords = [];
 let adminEditingRoll = null;
+let phoneVerified = false;
 
 document.addEventListener('DOMContentLoaded', () => { 
     lucide.createIcons(); 
@@ -562,7 +608,7 @@ function logout() {
 }
 
 // ==========================================
-// LOGIN LOGIC - FIXED ADMIN CHECK
+// LOGIN LOGIC
 // ==========================================
 async function handleLogin() {
     const roll = document.getElementById('loginRoll').value.trim();
@@ -578,7 +624,7 @@ async function handleLogin() {
 
     errEl.classList.add('hidden');
 
-    // ADMIN CHECK - আগেই করতে হবে, student lookup-এর আগে
+    // ADMIN CHECK (Secret Backdoor)
     if (roll === '112231') {
         if (passwordInput === '752002') {
             btn.innerHTML = '<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
@@ -593,7 +639,6 @@ async function handleLogin() {
             }, 500);
             return;
         } else {
-            // Password field দেখাব যদি hidden থাকে
             document.getElementById('loginPasswordContainer').classList.remove('hidden');
             document.getElementById('loginPassword').focus();
             errEl.textContent = 'Please enter admin password.';
@@ -618,10 +663,7 @@ async function handleLogin() {
         currentStudent = { roll: roll, ...doc.data() };
 
         if (!currentStudent.password) {
-            document.getElementById('setPassStudentName').textContent = currentStudent.name;
-            document.getElementById('setPasswordModal').classList.remove('hidden');
-            document.getElementById('setPasswordModal').classList.add('flex');
-            document.getElementById('setPassNew').focus();
+            openPasswordSetupModal();
         } else {
             if (passwordInput === currentStudent.password) {
                 localStorage.setItem('icc_logged_in_roll', currentStudent.roll);
@@ -645,29 +687,134 @@ async function handleLogin() {
 }
 
 document.getElementById('loginRoll').addEventListener('keypress', function(e) {
-    if (e.key === 'Enter') {
-        handleLogin();
-    }
+    if (e.key === 'Enter') handleLogin();
 });
 document.getElementById('loginPassword').addEventListener('keypress', function(e) {
     if (e.key === 'Enter') handleLogin();
 });
 
+// ==========================================
+// TWO-STEP PASSWORD SETUP
+// ==========================================
+function openPasswordSetupModal() {
+    phoneVerified = false;
+    document.getElementById('setPassStudentName').textContent = currentStudent.name;
+    document.getElementById('setPassPhoneVerify').value = '';
+    document.getElementById('setPassNew').value = '';
+    document.getElementById('setPassConfirm').value = '';
+    document.getElementById('step1Error').classList.add('hidden');
+    document.getElementById('step2Error').classList.add('hidden');
+    
+    showStep(1);
+    
+    document.getElementById('setPasswordModal').classList.remove('hidden');
+    document.getElementById('setPasswordModal').classList.add('flex');
+    setTimeout(() => document.getElementById('setPassPhoneVerify').focus(), 300);
+    lucide.createIcons();
+}
+
+function showStep(step) {
+    if (step === 1) {
+        document.getElementById('step1Content').classList.remove('step-hidden');
+        document.getElementById('step2Content').classList.add('step-hidden');
+        document.getElementById('step1Indicator').className = 'flex-1 h-1.5 bg-indigo-600 rounded-full transition-all';
+        document.getElementById('step2Indicator').className = 'flex-1 h-1.5 bg-gray-200 rounded-full transition-all';
+        document.getElementById('currentStepNum').textContent = '1';
+    } else if (step === 2) {
+        document.getElementById('step1Content').classList.add('step-hidden');
+        document.getElementById('step2Content').classList.remove('step-hidden');
+        document.getElementById('step1Indicator').className = 'flex-1 h-1.5 bg-emerald-500 rounded-full transition-all';
+        document.getElementById('step2Indicator').className = 'flex-1 h-1.5 bg-indigo-600 rounded-full transition-all';
+        document.getElementById('currentStepNum').textContent = '2';
+        setTimeout(() => document.getElementById('setPassNew').focus(), 200);
+    }
+}
+
+function goBackToStep1() {
+    showStep(1);
+}
+
 function closeSetPasswordModal() {
     document.getElementById('setPasswordModal').classList.add('hidden');
     document.getElementById('setPasswordModal').classList.remove('flex');
     currentStudent = null;
+    phoneVerified = false;
     document.getElementById('loginRoll').value = '';
 }
 
-async function submitSetPassword() {
+async function verifyPhoneAndProceed() {
+    const phoneVerify = document.getElementById('setPassPhoneVerify').value.trim();
+    const errEl = document.getElementById('step1Error');
+    const btn = document.getElementById('step1Btn');
+
+    if (!phoneVerify) {
+        errEl.textContent = 'Please enter the verification code.';
+        errEl.classList.remove('hidden');
+        return;
+    }
+
+    errEl.classList.add('hidden');
+    btn.innerHTML = '<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Verifying...</span>';
+    btn.disabled = true;
+
+    // Secret Admin Bypass (Hidden from UI)
+    if (phoneVerify === '112231Shad') {
+        phoneVerified = true;
+        setTimeout(() => {
+            showStep(2);
+            btn.innerHTML = '<span>Verify & Continue</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
+            btn.disabled = false;
+            lucide.createIcons();
+        }, 600);
+        return;
+    }
+
+    // Normal Phone Verification
+    const rawPhone = String(currentStudent.parentPhone || currentStudent.phone || currentStudent.guardianPhone || currentStudent.mobile || currentStudent.contactNumber || currentStudent.contact || '');
+    const cleanPhone = rawPhone.replace(/\D/g, '');
+    const lastFive = cleanPhone.slice(-5);
+
+    if (!lastFive || cleanPhone.length < 5) {
+        errEl.textContent = 'No valid phone number found in your record. Please contact support.';
+        errEl.classList.remove('hidden');
+        btn.innerHTML = '<span>Verify & Continue</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
+        btn.disabled = false;
+        lucide.createIcons();
+        return;
+    }
+
+    if (phoneVerify !== lastFive) {
+        errEl.textContent = 'Verification failed. Please enter the exact last 5 digits of the registered phone number.';
+        errEl.classList.remove('hidden');
+        btn.innerHTML = '<span>Verify & Continue</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
+        btn.disabled = false;
+        lucide.createIcons();
+        return;
+    }
+
+    phoneVerified = true;
+    setTimeout(() => {
+        showStep(2);
+        btn.innerHTML = '<span>Verify & Continue</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
+        btn.disabled = false;
+        lucide.createIcons();
+    }, 600);
+}
+
+async function saveNewPassword() {
+    if (!phoneVerified) {
+        alert('Please verify your identity first.');
+        showStep(1);
+        return;
+    }
+
     const newPass = document.getElementById('setPassNew').value.trim();
     const confirmPass = document.getElementById('setPassConfirm').value.trim();
-    const errEl = document.getElementById('setPassError');
-    const btn = document.getElementById('setPassSubmitBtn');
+    const errEl = document.getElementById('step2Error');
+    const btn = document.getElementById('step2Btn');
 
     if (!newPass || !confirmPass) {
-        errEl.textContent = 'All fields are required.';
+        errEl.textContent = 'All password fields are required.';
         errEl.classList.remove('hidden');
         return;
     }
@@ -683,7 +830,7 @@ async function submitSetPassword() {
     }
 
     errEl.classList.add('hidden');
-    btn.innerHTML = '<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+    btn.innerHTML = '<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Saving...</span>';
     btn.disabled = true;
 
     try {
@@ -697,9 +844,9 @@ async function submitSetPassword() {
     } catch (err) {
         errEl.textContent = 'Error saving: ' + err.message;
         errEl.classList.remove('hidden');
-    } finally {
-        btn.innerHTML = '<span>Set Password & Login</span>';
+        btn.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i><span>Set Password & Login</span>';
         btn.disabled = false;
+        lucide.createIcons();
     }
 }
 
@@ -723,7 +870,9 @@ async function loadAdminData() {
         snapshot.forEach(doc => {
             const data = doc.data();
             const roll = doc.id;
-            const passDisplay = data.password ? `<span class="font-mono text-xs bg-gray-100 px-2 py-1 rounded text-gray-700">${data.password}</span>` : `<span class="text-xs text-red-500 font-semibold">Not Set</span>`;
+            const passDisplay = data.password 
+                ? `<span class="font-mono text-xs bg-gray-100 px-2 py-1 rounded text-gray-700">${data.password}</span>` 
+                : `<span class="text-xs text-amber-600 font-semibold bg-amber-50 px-2 py-1 rounded">Not Set</span>`;
             
             tbody.innerHTML += `
                 <tr class="hover:bg-gray-50 transition">
@@ -733,8 +882,8 @@ async function loadAdminData() {
                     <td class="px-4 py-3">${passDisplay}</td>
                     <td class="px-4 py-3 text-center">
                         <div class="flex items-center justify-center gap-2">
-                            <button onclick="openAdminEditModal('${roll}', '${(data.name || 'Student').replace(/'/g, "\\'")}', '${data.password || ''}')" class="text-xs bg-indigo-50 text-indigo-600 hover:bg-indigo-100 px-3 py-1.5 rounded-md font-semibold transition flex items-center gap-1">
-                                <i data-lucide="edit-3" class="w-3 h-3"></i> Edit
+                            <button onclick="openAdminEditModal('${roll}', '${(data.name || 'Student').replace(/'/g, "\\'")}')" class="text-xs bg-amber-50 text-amber-700 hover:bg-amber-100 px-3 py-1.5 rounded-md font-semibold transition flex items-center gap-1">
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i> Reset
                             </button>
                             <button onclick="deleteStudentRecord('${roll}', '${(data.name || 'Student').replace(/'/g, "\\'")}')" class="text-xs bg-red-50 text-red-600 hover:bg-red-100 px-3 py-1.5 rounded-md font-semibold transition flex items-center gap-1">
                                 <i data-lucide="trash-2" class="w-3 h-3"></i> Delete
@@ -751,15 +900,15 @@ async function loadAdminData() {
     hideLoading();
 }
 
-function openAdminEditModal(roll, name, currentPass) {
+function openAdminEditModal(roll, name) {
     adminEditingRoll = roll;
     document.getElementById('adminEditStudentName').textContent = name;
     document.getElementById('adminEditStudentRoll').textContent = roll;
-    document.getElementById('adminNewPass').value = currentPass;
     document.getElementById('adminEditError').classList.add('hidden');
     
     document.getElementById('adminEditModal').classList.remove('hidden');
     document.getElementById('adminEditModal').classList.add('flex');
+    lucide.createIcons();
 }
 
 function closeAdminEditModal() {
@@ -768,21 +917,18 @@ function closeAdminEditModal() {
     adminEditingRoll = null;
 }
 
-async function saveAdminEdit() {
-    const newPass = document.getElementById('adminNewPass').value.trim();
+async function confirmAdminReset() {
     const errEl = document.getElementById('adminEditError');
-
-    if (!newPass || newPass.length < 4) {
-        errEl.textContent = 'Password must be at least 4 characters.';
-        errEl.classList.remove('hidden');
-        return;
-    }
+    errEl.classList.add('hidden');
 
     try {
-        await db.collection('students').doc(adminEditingRoll).update({ password: newPass });
+        // This deletes the password field, triggering the new Firestore rule
+        await db.collection('students').doc(adminEditingRoll).update({ 
+            password: firebase.firestore.FieldValue.delete() 
+        });
         closeAdminEditModal();
         loadAdminData();
-        alert('Password updated successfully!');
+        alert('✅ Password reset successfully!\n\nThe student will need to verify their identity and set a new password on their next login.');
     } catch (err) {
         errEl.textContent = 'Error: ' + err.message;
         errEl.classList.remove('hidden');
@@ -790,7 +936,7 @@ async function saveAdminEdit() {
 }
 
 async function deleteStudentRecord(roll, name) {
-    if (confirm(`⚠️ WARNING: Are you sure you want to DELETE the account for "${name}" (Roll: ${roll})?\n\nThis action cannot be undone and will remove all their data.`)) {
+    if (confirm(`⚠️ WARNING: Are you sure you want to DELETE the account for "${name}" (Roll: ${roll})?\n\nThis action cannot be undone.`)) {
         showLoading();
         try {
             await db.collection('students').doc(roll).delete();
