@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#ffffff">
-<title>Student Portal - Ideal Coaching Center</title>
+<title>Student & Admin Portal - Ideal Coaching Center</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
@@ -35,317 +35,392 @@ input, select, textarea { font-size: 16px !important; }
 </head>
 <body class="bg-gray-50 min-h-full flex flex-col">
 
-<!-- ===== HEADER ===== -->
-<header class="bg-white/95 backdrop-blur-lg border-b border-gray-200 sticky top-0 z-40">
-<div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-<div class="flex items-center gap-2.5">
-<div class="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center flex-shrink-0">
-<i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
-</div>
-<div class="leading-tight">
-<h1 class="text-base font-bold text-gray-900">Student Portal</h1>
-<p class="text-[10px] text-gray-500 font-medium">Ideal Coaching Center</p>
-</div>
-</div>
-<a href="https://idealcoachingcenter.pro.bd" target="_blank" class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-3 py-2 rounded-lg flex items-center gap-1 min-h-[36px]">
-<i data-lucide="globe" class="w-3.5 h-3.5"></i> Website
-</a>
-</div>
-</header>
+<!-- ===== LOGIN VIEW ===== -->
+<div id="loginView" class="flex-grow flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-6 sm:p-8 fade-in">
+        <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-indigo-200">
+                <i data-lucide="graduation-cap" class="w-8 h-8 text-white"></i>
+            </div>
+            <h1 class="text-2xl font-extrabold text-gray-900">Portal Login</h1>
+            <p class="text-sm text-gray-500 mt-1">Ideal Coaching Center</p>
+        </div>
 
-<!-- ===== HOMEPAGE ===== -->
-<div id="homePage" class="flex-grow">
-<div class="max-w-5xl mx-auto px-4 py-6 sm:py-10">
-<div class="text-center mb-6 sm:mb-10 fade-in">
-<h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-1">Welcome</h2>
-<p class="text-gray-500 text-sm sm:text-base">Select an option to continue</p>
-</div>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wide">Roll Number</label>
+                <input type="text" id="loginRoll" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="e.g., 123456" 
+                    class="w-full px-4 h-12 border-2 border-gray-200 rounded-xl text-lg font-bold tracking-widest text-center outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition">
+            </div>
+            
+            <div id="loginPasswordContainer" class="hidden">
+                <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wide">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" 
+                    class="w-full px-4 h-12 border-2 border-gray-200 rounded-xl text-base outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition">
+            </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
-<a href="https://idealcoachingcenter.pro.bd" target="_blank" class="card-hover bg-white rounded-xl p-5 border border-gray-200 active:border-blue-400 cursor-pointer block fade-in">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="globe" class="w-6 h-6 text-blue-600"></i></div>
-<div class="flex-1 min-w-0"><h3 class="text-base font-bold text-gray-900">Main Website</h3><p class="text-xs text-gray-500 truncate">idealcoachingcenter.pro.bd</p></div>
-<i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
-</div>
-</a>
+            <p id="loginError" class="text-red-500 text-sm hidden font-medium text-center bg-red-50 p-2 rounded-lg"></p>
 
-<button onclick="openRollModal('attendance')" class="card-hover bg-white rounded-xl p-5 border border-gray-200 active:border-emerald-400 cursor-pointer text-left w-full fade-in">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="calendar-check" class="w-6 h-6 text-emerald-600"></i></div>
-<div class="flex-1 min-w-0 text-left"><h3 class="text-base font-bold text-gray-900">Attendance</h3><p class="text-xs text-gray-500">View your records</p></div>
-<i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
-</div>
-</button>
-
-<button onclick="openRollModal('payment')" class="card-hover bg-white rounded-xl p-5 border border-gray-200 active:border-violet-400 cursor-pointer text-left w-full fade-in">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 bg-violet-50 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="wallet" class="w-6 h-6 text-violet-600"></i></div>
-<div class="flex-1 min-w-0 text-left"><h3 class="text-base font-bold text-gray-900">Payments</h3><p class="text-xs text-gray-500">Check fee status</p></div>
-<i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
-</div>
-</button>
-
-<!-- ✅ NEW: Leave / Late Application Button -->
-<button onclick="openRollModal('application')" class="card-hover bg-white rounded-xl p-5 border border-gray-200 active:border-pink-400 cursor-pointer text-left w-full fade-in">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 bg-pink-50 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="calendar-clock" class="w-6 h-6 text-pink-600"></i></div>
-<div class="flex-1 min-w-0 text-left"><h3 class="text-base font-bold text-gray-900">Leave / Late</h3><p class="text-xs text-gray-500">Apply for leave or late adjustment</p></div>
-<i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
-</div>
-</button>
-
-<a href="https://iccresult.pro.bd/" target="_blank" class="card-hover bg-white rounded-xl p-5 border border-gray-200 active:border-orange-400 cursor-pointer block fade-in">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="award" class="w-6 h-6 text-orange-600"></i></div>
-<div class="flex-1 min-w-0"><h3 class="text-base font-bold text-gray-900">Results</h3><p class="text-xs text-gray-500">iccresult.pro.bd</p></div>
-<i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
-</div>
-</a>
-
-<a href="http://shad.iam.bd/" target="_blank" class="card-hover bg-white rounded-xl p-5 border border-gray-200 active:border-gray-400 cursor-pointer block fade-in">
-<div class="flex items-center gap-4">
-<div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="user-cog" class="w-6 h-6 text-gray-600"></i></div>
-<div class="flex-1 min-w-0"><h3 class="text-base font-bold text-gray-900">Developer</h3><p class="text-xs text-gray-500">shad.iam.bd</p></div>
-<i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
-</div>
-</a>
-</div>
-</div>
+            <button id="loginBtn" onclick="handleLogin()" class="w-full h-12 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-xl font-bold transition shadow-lg shadow-indigo-200 flex items-center justify-center gap-2">
+                <span>Continue</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
 </div>
 
-<!-- ===== ROLL MODAL ===== -->
-<div id="rollModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-<div class="bg-white w-full sm:max-w-sm sm:rounded-2xl rounded-t-3xl shadow-2xl p-6 safe-bottom slide-up">
-<div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-4 sm:hidden"></div>
-<div class="flex justify-between items-center mb-4">
-<h3 id="modalTitle" class="text-lg font-bold text-gray-900">Enter Roll</h3>
-<button onclick="closeModal()" class="text-gray-400 p-2 -mr-2"><i data-lucide="x" class="w-6 h-6"></i></button>
+<!-- ===== SET PASSWORD MODAL (STUDENT) ===== -->
+<div id="setPasswordModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-6 slide-up max-h-[90vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-bold text-gray-900">Create Password</h3>
+            <button onclick="closeSetPasswordModal()" class="text-gray-400 p-2 hover:bg-gray-100 rounded-full transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        
+        <div class="mb-4 p-4 bg-blue-50 rounded-lg border border-blue-100">
+            <p class="text-sm font-bold text-blue-800 mb-3" id="setPassStudentName">Student Name</p>
+            <div class="text-xs text-blue-700 leading-relaxed space-y-2 font-medium">
+                <p>আসসালামু আলাইকুম।</p>
+                <p>আগামী ১ জানুয়ারি ২০২৭ থেকে পোর্টালে প্রবেশের জন্য পাসওয়ার্ড বাধ্যতামূলক করা হচ্ছে।</p>
+                <p>আপনার অ্যাকাউন্টে বর্তমানে কোনো পাসওয়ার্ড সেট করা নেই। তাই পোর্টালে নিরাপদে প্রবেশের সুবিধার্থে এই স্ক্রিন থেকে আপনার নতুন পাসওয়ার্ড সেট করে নিন।</p>
+                <p>আপনার অ্যাকাউন্টের নিরাপত্তা নিশ্চিত করতে অনুগ্রহ করে পাসওয়ার্ডটি গোপন রাখুন।</p>
+                <p class="font-semibold pt-1">ধন্যবাদ।</p>
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">New Password <span class="text-red-500">*</span></label>
+                <input type="password" id="setPassNew" class="w-full px-3 h-10 border border-gray-300 rounded-lg text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" placeholder="Enter new password">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Confirm Password <span class="text-red-500">*</span></label>
+                <input type="password" id="setPassConfirm" class="w-full px-3 h-10 border border-gray-300 rounded-lg text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" placeholder="Confirm new password">
+            </div>
+            <p id="setPassError" class="text-red-500 text-xs hidden font-medium text-center"></p>
+            <button id="setPassSubmitBtn" onclick="submitSetPassword()" class="w-full h-11 bg-indigo-600 active:bg-indigo-700 text-white rounded-lg font-bold transition shadow-lg flex items-center justify-center gap-2 text-sm">
+                <span>Set Password & Login</span>
+            </button>
+        </div>
+    </div>
 </div>
-<input type="text" id="rollInput" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="6-digit roll" class="w-full px-4 h-14 border-2 border-gray-200 rounded-xl text-xl font-bold tracking-[0.5em] text-center outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 mb-3">
-<p id="modalError" class="text-red-500 text-sm mb-3 hidden font-medium text-center"></p>
-<button id="modalSubmitBtn" onclick="submitRoll()" class="w-full h-14 bg-slate-900 active:bg-slate-800 text-white rounded-xl font-bold transition shadow-lg flex items-center justify-center gap-2 text-base">
-<span>Continue</span>
-</button>
-</div>
+
+<!-- ===== ADMIN EDIT PASSWORD MODAL ===== -->
+<div id="adminEditModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-6 slide-up">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-bold text-gray-900">Edit Student Password</h3>
+            <button onclick="closeAdminEditModal()" class="text-gray-400 p-2 hover:bg-gray-100 rounded-full transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="mb-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+            <p class="text-sm font-bold text-gray-800" id="adminEditStudentName">Student Name</p>
+            <p class="text-xs text-gray-500">Roll: <span id="adminEditStudentRoll" class="font-mono font-bold"></span></p>
+        </div>
+        <div class="space-y-3">
+            <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">New Password <span class="text-red-500">*</span></label>
+                <input type="text" id="adminNewPass" class="w-full px-3 h-10 border border-gray-300 rounded-lg text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" placeholder="Enter new password">
+            </div>
+            <p id="adminEditError" class="text-red-500 text-xs hidden font-medium text-center"></p>
+            <button onclick="saveAdminEdit()" class="w-full h-11 bg-indigo-600 active:bg-indigo-700 text-white rounded-lg font-bold transition shadow-lg text-sm">
+                Update Password
+            </button>
+        </div>
+    </div>
 </div>
 
 <!-- ===== LOADING OVERLAY ===== -->
 <div id="loadingOverlay" class="fixed inset-0 z-[70] hidden items-center justify-center bg-white/80 backdrop-blur-sm">
-<div class="text-center">
-<div class="w-12 h-12 border-4 border-slate-200 border-t-slate-700 rounded-full spinner mx-auto mb-3"></div>
-<p class="text-slate-600 font-semibold text-sm">Loading...</p>
-</div>
-</div>
-
-<!-- ===== ATTENDANCE PAGE ===== -->
-<div id="attendancePage" class="hidden flex-grow flex-col">
-<div class="bg-white border-b sticky top-[57px] z-30">
-<div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-<button onclick="goHome()" class="flex items-center gap-1 text-gray-600 font-semibold min-h-[40px] px-2 -ml-2"><i data-lucide="chevron-left" class="w-6 h-6"></i> <span class="text-sm">Back</span></button>
-<h2 class="text-base font-bold text-gray-900">Attendance</h2>
-<button onclick="exportAttPDF()" class="bg-slate-900 active:bg-slate-800 text-white px-3 h-10 rounded-lg text-sm font-semibold flex items-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i> PDF</button>
-</div>
-</div>
-<div class="max-w-5xl mx-auto px-4 py-4 sm:py-6 space-y-4 flex-grow">
-<div class="bg-slate-900 rounded-xl p-4 sm:p-5 text-white fade-in">
-<h3 class="text-lg font-bold" id="attName"></h3>
-<p class="text-slate-400 text-xs mt-1" id="attInfo"></p>
-</div>
-<div id="lastAttCard" class="rounded-xl p-5 border-2 text-center fade-in">
-<div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="calendar-clock" class="w-5 h-5"></i><h4 class="text-xs font-bold uppercase tracking-wider" id="lastAttLabel">Last Attendance</h4></div>
-<p class="text-3xl sm:text-4xl font-black mb-0.5" id="lastAttStatus">-</p>
-<p class="text-xs font-medium" id="lastAttDate">-</p>
-</div>
-<div class="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-4">
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-2xl sm:text-3xl font-black text-emerald-600" id="attPresent">0</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Present</p></div>
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-2xl sm:text-3xl font-black text-amber-600" id="attLate">0</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Late</p></div>
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-2xl sm:text-3xl font-black text-red-600" id="attAbsent">0</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Absent</p></div>
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-2xl sm:text-3xl font-black text-purple-600" id="attLeave">0</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Leave</p></div>
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-2xl sm:text-3xl font-black text-slate-800" id="attRate">0%</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Rate</p></div>
-</div>
-<div class="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 fade-in">
-<h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2 text-sm"><i data-lucide="calendar-range" class="w-4 h-4 text-slate-600"></i> Monthly Summary</h4>
-<div id="monthlySummary" class="space-y-3"></div>
-</div>
-<div class="bg-white rounded-xl p-4 sm:p-5 border border-gray-200 fade-in">
-<h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2 text-sm"><i data-lucide="layout-grid" class="w-4 h-4 text-slate-600"></i> Daily View</h4>
-<div class="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-10 gap-1.5 sm:gap-2" id="dailyGrid"></div>
-</div>
-<div class="bg-white rounded-xl border border-gray-200 overflow-hidden fade-in">
-<div class="overflow-x-auto scrollbar-hide -webkit-overflow-scrolling-touch">
-<table class="min-w-full text-sm">
-<thead class="bg-gray-50"><tr>
-<th class="px-4 py-3 text-left font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Date</th>
-<th class="px-4 py-3 text-left font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Day</th>
-<th class="px-4 py-3 text-center font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Status</th>
-</tr></thead>
-<tbody id="attTable" class="divide-y divide-gray-100"></tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-
-<!-- ===== PAYMENT PAGE ===== -->
-<div id="paymentPage" class="hidden flex-grow flex-col">
-<div class="bg-white border-b sticky top-[57px] z-30">
-<div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-<button onclick="goHome()" class="flex items-center gap-1 text-gray-600 font-semibold min-h-[40px] px-2 -ml-2"><i data-lucide="chevron-left" class="w-6 h-6"></i> <span class="text-sm">Back</span></button>
-<h2 class="text-base font-bold text-gray-900">Payments</h2>
-<button onclick="exportPayPDF()" class="bg-slate-900 active:bg-slate-800 text-white px-3 h-10 rounded-lg text-sm font-semibold flex items-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i> PDF</button>
-</div>
-</div>
-<div class="max-w-5xl mx-auto px-4 py-4 sm:py-6 space-y-4 flex-grow">
-<div class="bg-slate-900 rounded-xl p-4 sm:p-5 text-white fade-in">
-<h3 class="text-lg font-bold" id="payName"></h3>
-<p class="text-slate-400 text-xs mt-1 leading-relaxed" id="payInfo"></p>
-</div>
-<div id="cycleNotStartedBanner" class="hidden bg-blue-50 border-2 border-blue-200 rounded-xl p-4 text-center fade-in">
-<div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="info" class="w-4 h-4 text-blue-600"></i><h4 class="font-bold text-blue-700 text-sm">Cycle Not Started</h4></div>
-<p class="text-xs text-blue-600" id="cycleStartInfo"></p>
-</div>
-<div class="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4">
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-xl sm:text-2xl font-black text-emerald-600" id="payTotal">৳0</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Total Paid</p></div>
-<div class="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 text-center fade-in"><p class="text-xl sm:text-2xl font-black text-blue-600" id="payMonthly">৳0</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">Monthly Fee</p></div>
-<div class="rounded-xl p-3 sm:p-4 text-center border-2" id="payStatusCard"><p class="text-xl sm:text-2xl font-black" id="payStatus">-</p><p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase mt-0.5">This Month</p></div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-4">
-<div class="bg-white border-2 border-rose-200 rounded-xl p-4 sm:p-5 text-center fade-in">
-<div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i><p class="text-[10px] sm:text-xs text-rose-500 font-bold uppercase">Total Penalty</p></div>
-<p class="text-2xl sm:text-3xl font-black text-rose-600" id="payPenalty">৳0</p><p class="text-[10px] text-gray-400 mt-1">Accumulated fines</p>
-</div>
-<div class="bg-white border-2 border-amber-200 rounded-xl p-4 sm:p-5 text-center fade-in">
-<div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="trending-down" class="w-4 h-4 text-amber-500"></i><p class="text-[10px] sm:text-xs text-amber-500 font-bold uppercase">Total Due</p></div>
-<p class="text-2xl sm:text-3xl font-black text-amber-600" id="payDue">৳0</p><p class="text-[10px] text-gray-400 mt-1">Previous + current dues</p>
-</div>
-<div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl p-4 sm:p-5 text-center text-white fade-in">
-<div class="flex items-center justify-center gap-2 mb-1"><i data-lucide="receipt" class="w-4 h-4 text-indigo-300"></i><p class="text-[10px] sm:text-xs text-indigo-300 font-bold uppercase">Total to Pay</p></div>
-<p class="text-2xl sm:text-3xl font-black text-white" id="payTotalToPay">৳0</p><p class="text-[10px] text-slate-300 mt-1">Current month + all dues</p>
-</div>
-</div>
-<div class="bg-white rounded-xl border border-gray-200 overflow-hidden fade-in">
-<div class="overflow-x-auto scrollbar-hide -webkit-overflow-scrolling-touch">
-<table class="min-w-full text-sm">
-<thead class="bg-gray-50"><tr>
-<th class="px-4 py-3 text-left font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Month</th>
-<th class="px-4 py-3 text-left font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Date</th>
-<th class="px-4 py-3 text-center font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Amount</th>
-<th class="px-4 py-3 text-left font-bold text-gray-500 text-xs uppercase whitespace-nowrap hidden sm:table-cell">Type</th>
-<th class="px-4 py-3 text-center font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Status</th>
-</tr></thead>
-<tbody id="payTable" class="divide-y divide-gray-100"></tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-
-<!-- ✅ NEW: APPLICATION PAGE (Leave / Late) ===== -->
-<div id="applicationPage" class="hidden flex-grow flex-col">
-<div class="bg-white border-b sticky top-[57px] z-30">
-<div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-<button onclick="goHome()" class="flex items-center gap-1 text-gray-600 font-semibold min-h-[40px] px-2 -ml-2"><i data-lucide="chevron-left" class="w-6 h-6"></i> <span class="text-sm">Back</span></button>
-<h2 class="text-base font-bold text-gray-900">Leave / Late Applications</h2>
-</div>
-</div>
-<div class="max-w-5xl mx-auto px-4 py-4 sm:py-6 space-y-4 flex-grow">
-    <!-- Student Info -->
-    <div class="bg-slate-900 rounded-xl p-4 sm:p-5 text-white fade-in">
-        <h3 class="text-lg font-bold" id="appName"></h3>
-        <p class="text-slate-400 text-xs mt-1" id="appInfo"></p>
+    <div class="text-center">
+        <div class="w-12 h-12 border-4 border-slate-200 border-t-indigo-600 rounded-full spinner mx-auto mb-3"></div>
+        <p class="text-slate-600 font-semibold text-sm">Loading...</p>
     </div>
+</div>
 
-    <!-- Action Buttons -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <button onclick="showLeaveForm()" class="card-hover bg-gradient-to-br from-blue-500 to-blue-600 text-white p-5 rounded-xl shadow-md transition flex flex-col items-start gap-3">
+<!-- ===== STUDENT DASHBOARD VIEW ===== -->
+<div id="dashboardView" class="hidden flex-grow flex-col">
+    <header class="bg-white border-b sticky top-0 z-40 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <i data-lucide="calendar-x" class="w-8 h-8"></i>
-                <h3 class="text-lg font-bold">Apply for Leave</h3>
+                <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-base font-bold text-gray-900">Student Dashboard</h1>
+                    <p class="text-xs text-gray-500 font-medium" id="dashStudentInfo">Roll: 000000</p>
+                </div>
             </div>
-            <p class="text-blue-100 text-sm">Request leave for a specific date</p>
-        </button>
-
-        <button onclick="showLateForm()" class="card-hover bg-gradient-to-br from-amber-500 to-orange-500 text-white p-5 rounded-xl shadow-md transition flex flex-col items-start gap-3">
-            <div class="flex items-center gap-3">
-                <i data-lucide="clock" class="w-8 h-8"></i>
-                <h3 class="text-lg font-bold">Apply for Late</h3>
-            </div>
-            <p class="text-amber-100 text-sm">Request late attendance adjustment</p>
-        </button>
-    </div>
-
-    <!-- Leave Form -->
-    <div id="leaveForm" class="hidden bg-white p-5 sm:p-6 rounded-xl shadow-sm border border-gray-200 fade-in">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
-                <i data-lucide="calendar-x" class="w-5 h-5 text-blue-600"></i> Apply for Leave
-            </h3>
-            <button onclick="hideAppForms()" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="w-6 h-6"></i></button>
-        </div>
-        <form id="leaveApplicationForm" class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium mb-1 text-gray-700">Date <span class="text-red-500">*</span></label>
-                <input type="date" id="leaveDate" required class="w-full border border-gray-300 px-3 py-2.5 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-base">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1 text-gray-700">Reason <span class="text-red-500">*</span></label>
-                <textarea id="leaveReason" required rows="4" class="w-full border border-gray-300 px-3 py-2.5 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-base" placeholder="Please provide a detailed reason for your leave..."></textarea>
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1 text-gray-700">Additional Notes (Optional)</label>
-                <input type="text" id="leaveNotes" class="w-full border border-gray-300 px-3 py-2.5 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-base" placeholder="Any additional information...">
-            </div>
-            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-3 rounded-lg transition">Submit Leave Application</button>
-        </form>
-    </div>
-
-    <!-- Late Form -->
-    <div id="lateForm" class="hidden bg-white p-5 sm:p-6 rounded-xl shadow-sm border border-gray-200 fade-in">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
-                <i data-lucide="clock" class="w-5 h-5 text-amber-600"></i> Apply for Late Adjustment
-            </h3>
-            <button onclick="hideAppForms()" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="w-6 h-6"></i></button>
-        </div>
-        <form id="lateApplicationForm" class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium mb-1 text-gray-700">Date <span class="text-red-500">*</span></label>
-                <input type="date" id="lateDate" required class="w-full border border-gray-300 px-3 py-2.5 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-base">
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1 text-gray-700">Reason for Being Late <span class="text-red-500">*</span></label>
-                <textarea id="lateReason" required rows="4" class="w-full border border-gray-300 px-3 py-2.5 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-base" placeholder="Please explain why you were late..."></textarea>
-            </div>
-            <div>
-                <label class="block text-sm font-medium mb-1 text-gray-700">Additional Notes (Optional)</label>
-                <input type="text" id="lateNotes" class="w-full border border-gray-300 px-3 py-2.5 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-base" placeholder="Any additional information...">
-            </div>
-            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-white font-semibold py-3 rounded-lg transition">Submit Late Application</button>
-        </form>
-    </div>
-
-    <!-- History Section -->
-    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden fade-in">
-        <div class="p-4 sm:p-5 border-b border-gray-100 flex items-center justify-between">
-            <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
-                <i data-lucide="history" class="w-5 h-5 text-indigo-600"></i> Application History
-            </h3>
-            <button onclick="loadAppHistory()" class="text-indigo-600 text-sm font-semibold hover:text-indigo-700 flex items-center gap-1">
-                <i data-lucide="refresh-cw" class="w-4 h-4"></i> Refresh
+            <button onclick="logout()" class="text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 px-3 py-2 rounded-lg flex items-center gap-1.5 transition">
+                <i data-lucide="log-out" class="w-4 h-4"></i> <span class="hidden sm:inline">Logout</span>
             </button>
         </div>
-        <div id="historyList" class="divide-y divide-gray-100">
-            <div class="text-center py-8 text-gray-400 text-sm">Click refresh to load history</div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-4 py-6 space-y-6 flex-grow pb-24">
+        <!-- Welcome Banner -->
+        <div class="bg-gradient-to-r from-indigo-600 to-blue-600 rounded-2xl p-6 text-white shadow-lg shadow-indigo-200 fade-in">
+            <h2 class="text-2xl font-bold mb-1" id="dashWelcomeName">Welcome!</h2>
+            <p class="text-indigo-100 text-sm">Here is your academic and financial overview.</p>
+        </div>
+
+        <!-- Quick Actions - উপরে আনা হয়েছে -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 fade-in">
+            <button onclick="showFullView('application')" class="bg-white border border-gray-200 hover:border-pink-400 active:bg-pink-50 rounded-xl p-4 flex flex-col items-center gap-2 transition">
+                <i data-lucide="calendar-clock" class="w-6 h-6 text-pink-600"></i>
+                <span class="text-sm font-bold text-gray-800">Apply Leave / Late</span>
+            </button>
+            <button onclick="exportDashboardPDF()" class="bg-white border border-gray-200 hover:border-blue-400 active:bg-blue-50 rounded-xl p-4 flex flex-col items-center gap-2 transition">
+                <i data-lucide="file-down" class="w-6 h-6 text-blue-600"></i>
+                <span class="text-sm font-bold text-gray-800">Download Report</span>
+            </button>
+            <a href="https://iccresult.pro.bd/" target="_blank" class="bg-white border border-gray-200 hover:border-orange-400 active:bg-orange-50 rounded-xl p-4 flex flex-col items-center gap-2 transition">
+                <i data-lucide="award" class="w-6 h-6 text-orange-600"></i>
+                <span class="text-sm font-bold text-gray-800">Check Results</span>
+            </a>
+            <a href="https://idealcoachingcenter.pro.bd" target="_blank" class="bg-white border border-gray-200 hover:border-indigo-400 active:bg-indigo-50 rounded-xl p-4 flex flex-col items-center gap-2 transition">
+                <i data-lucide="globe" class="w-6 h-6 text-indigo-600"></i>
+                <span class="text-sm font-bold text-gray-800">Main Website</span>
+            </a>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 fade-in">
+            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center"><i data-lucide="calendar-check" class="w-4 h-4 text-emerald-600"></i></div>
+                    <span class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase">Attendance</span>
+                </div>
+                <p class="text-2xl font-black text-gray-900" id="dashAttRate">0%</p>
+                <p class="text-[10px] sm:text-xs text-gray-500 mt-1">Overall Rate</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center"><i data-lucide="calendar" class="w-4 h-4 text-blue-600"></i></div>
+                    <span class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase">This Month</span>
+                </div>
+                <p class="text-lg font-black text-gray-900 truncate" id="dashMonthStatus">-</p>
+                <p class="text-[10px] sm:text-xs text-gray-500 mt-1">Fee Status</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 bg-rose-100 rounded-lg flex items-center justify-center"><i data-lucide="alert-circle" class="w-4 h-4 text-rose-600"></i></div>
+                    <span class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase">Total Due</span>
+                </div>
+                <p class="text-2xl font-black text-rose-600" id="dashTotalDue">৳0</p>
+                <p class="text-[10px] sm:text-xs text-gray-500 mt-1">Including penalties</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center"><i data-lucide="wallet" class="w-4 h-4 text-emerald-600"></i></div>
+                    <span class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase">Total Paid</span>
+                </div>
+                <p class="text-2xl font-black text-emerald-600" id="dashTotalPaid">৳0</p>
+                <p class="text-[10px] sm:text-xs text-gray-500 mt-1">All time</p>
+            </div>
+        </div>
+
+        <!-- Main Content Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 fade-in">
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                    <h3 class="font-bold text-gray-800 flex items-center gap-2 text-sm"><i data-lucide="history" class="w-4 h-4 text-indigo-600"></i> Recent Attendance</h3>
+                    <button onclick="showFullView('attendance')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md">View All</button>
+                </div>
+                <div class="overflow-x-auto scrollbar-hide">
+                    <table class="min-w-full text-sm">
+                        <thead class="bg-gray-50"><tr>
+                            <th class="px-4 py-2.5 text-left font-bold text-gray-500 text-[10px] uppercase">Date</th>
+                            <th class="px-4 py-2.5 text-left font-bold text-gray-500 text-[10px] uppercase">Day</th>
+                            <th class="px-4 py-2.5 text-center font-bold text-gray-500 text-[10px] uppercase">Status</th>
+                        </tr></thead>
+                        <tbody id="dashAttTable" class="divide-y divide-gray-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                    <h3 class="font-bold text-gray-800 flex items-center gap-2 text-sm"><i data-lucide="receipt" class="w-4 h-4 text-indigo-600"></i> Recent Payments</h3>
+                    <button onclick="showFullView('payment')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md">View All</button>
+                </div>
+                <div class="overflow-x-auto scrollbar-hide">
+                    <table class="min-w-full text-sm">
+                        <thead class="bg-gray-50"><tr>
+                            <th class="px-4 py-2.5 text-left font-bold text-gray-500 text-[10px] uppercase">Month</th>
+                            <th class="px-4 py-2.5 text-center font-bold text-gray-500 text-[10px] uppercase">Amount</th>
+                            <th class="px-4 py-2.5 text-center font-bold text-gray-500 text-[10px] uppercase">Status</th>
+                        </tr></thead>
+                        <tbody id="dashPayTable" class="divide-y divide-gray-100"></tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 </div>
+
+<!-- ===== FULL ATTENDANCE VIEW ===== -->
+<div id="fullAttendanceView" class="hidden flex-grow flex-col">
+    <div class="bg-white border-b sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <button onclick="showDashboard()" class="flex items-center gap-1 text-gray-600 font-semibold min-h-[40px] px-2 -ml-2 hover:bg-gray-100 rounded-lg transition"><i data-lucide="chevron-left" class="w-5 h-5"></i> <span class="text-sm">Dashboard</span></button>
+            <h2 class="text-base font-bold text-gray-900">Full Attendance</h2>
+            <button onclick="exportAttPDF()" class="bg-slate-900 active:bg-slate-800 text-white px-3 h-9 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i> PDF</button>
+        </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 py-4 space-y-4 flex-grow pb-24">
+        <div class="bg-slate-900 rounded-xl p-4 text-white fade-in">
+            <h3 class="text-lg font-bold" id="attName"></h3>
+            <p class="text-slate-400 text-xs mt-1" id="attInfo"></p>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden fade-in">
+            <div class="overflow-x-auto scrollbar-hide">
+                <table class="min-w-full text-sm">
+                    <thead class="bg-gray-50"><tr>
+                        <th class="px-4 py-3 text-left font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Date</th>
+                        <th class="px-4 py-3 text-left font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Day</th>
+                        <th class="px-4 py-3 text-center font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Status</th>
+                    </tr></thead>
+                    <tbody id="fullAttTable" class="divide-y divide-gray-100"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== FULL PAYMENT VIEW ===== -->
+<div id="fullPaymentView" class="hidden flex-grow flex-col">
+    <div class="bg-white border-b sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <button onclick="showDashboard()" class="flex items-center gap-1 text-gray-600 font-semibold min-h-[40px] px-2 -ml-2 hover:bg-gray-100 rounded-lg transition"><i data-lucide="chevron-left" class="w-5 h-5"></i> <span class="text-sm">Dashboard</span></button>
+            <h2 class="text-base font-bold text-gray-900">Full Payments</h2>
+            <button onclick="exportPayPDF()" class="bg-slate-900 active:bg-slate-800 text-white px-3 h-9 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i> PDF</button>
+        </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 py-4 space-y-4 flex-grow pb-24">
+        <div class="bg-slate-900 rounded-xl p-4 text-white fade-in">
+            <h3 class="text-lg font-bold" id="payName"></h3>
+            <p class="text-slate-400 text-xs mt-1" id="payInfo"></p>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden fade-in">
+            <div class="overflow-x-auto scrollbar-hide">
+                <table class="min-w-full text-sm">
+                    <thead class="bg-gray-50"><tr>
+                        <th class="px-4 py-3 text-left font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Month</th>
+                        <th class="px-4 py-3 text-left font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Date</th>
+                        <th class="px-4 py-3 text-center font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Amount</th>
+                        <th class="px-4 py-3 text-center font-bold text-gray-500 text-xs uppercase whitespace-nowrap">Status</th>
+                    </tr></thead>
+                    <tbody id="fullPayTable" class="divide-y divide-gray-100"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== FULL APPLICATION VIEW ===== -->
+<div id="fullApplicationView" class="hidden flex-grow flex-col">
+    <div class="bg-white border-b sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <button onclick="showDashboard()" class="flex items-center gap-1 text-gray-600 font-semibold min-h-[40px] px-2 -ml-2 hover:bg-gray-100 rounded-lg transition"><i data-lucide="chevron-left" class="w-5 h-5"></i> <span class="text-sm">Dashboard</span></button>
+            <h2 class="text-base font-bold text-gray-900">Leave / Late Applications</h2>
+        </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 py-4 space-y-4 flex-grow pb-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 fade-in">
+            <button onclick="showLeaveForm()" class="card-hover bg-gradient-to-br from-blue-500 to-blue-600 text-white p-4 rounded-xl shadow-md transition flex flex-col items-start gap-2">
+                <div class="flex items-center gap-2"><i data-lucide="calendar-x" class="w-6 h-6"></i><h3 class="text-base font-bold">Apply for Leave</h3></div>
+                <p class="text-blue-100 text-xs">Request leave for a specific date</p>
+            </button>
+            <button onclick="showLateForm()" class="card-hover bg-gradient-to-br from-amber-500 to-orange-500 text-white p-4 rounded-xl shadow-md transition flex flex-col items-start gap-2">
+                <div class="flex items-center gap-2"><i data-lucide="clock" class="w-6 h-6"></i><h3 class="text-base font-bold">Apply for Late</h3></div>
+                <p class="text-amber-100 text-xs">Request late attendance adjustment</p>
+            </button>
+        </div>
+        
+        <div id="leaveForm" class="hidden bg-white p-5 rounded-xl shadow-sm border border-gray-200 fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-gray-800 flex items-center gap-2"><i data-lucide="calendar-x" class="w-5 h-5 text-blue-600"></i> Apply for Leave</h3>
+                <button onclick="hideAppForms()" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="leaveApplicationForm" class="space-y-3">
+                <div><label class="block text-xs font-medium mb-1 text-gray-700">Date <span class="text-red-500">*</span></label><input type="date" id="leaveDate" required class="w-full border border-gray-300 px-3 py-2.5 rounded-lg text-sm outline-none focus:border-blue-500"></div>
+                <div><label class="block text-xs font-medium mb-1 text-gray-700">Reason <span class="text-red-500">*</span></label><textarea id="leaveReason" required rows="3" class="w-full border border-gray-300 px-3 py-2.5 rounded-lg text-sm outline-none focus:border-blue-500" placeholder="Detailed reason..."></textarea></div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg text-sm transition">Submit Leave Application</button>
+            </form>
+        </div>
+
+        <div id="lateForm" class="hidden bg-white p-5 rounded-xl shadow-sm border border-gray-200 fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-gray-800 flex items-center gap-2"><i data-lucide="clock" class="w-5 h-5 text-amber-600"></i> Apply for Late</h3>
+                <button onclick="hideAppForms()" class="text-gray-400 hover:text-gray-600 p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="lateApplicationForm" class="space-y-3">
+                <div><label class="block text-xs font-medium mb-1 text-gray-700">Date <span class="text-red-500">*</span></label><input type="date" id="lateDate" required class="w-full border border-gray-300 px-3 py-2.5 rounded-lg text-sm outline-none focus:border-amber-500"></div>
+                <div><label class="block text-xs font-medium mb-1 text-gray-700">Reason <span class="text-red-500">*</span></label><textarea id="lateReason" required rows="3" class="w-full border border-gray-300 px-3 py-2.5 rounded-lg text-sm outline-none focus:border-amber-500" placeholder="Why you were late..."></textarea></div>
+                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2.5 rounded-lg text-sm transition">Submit Late Application</button>
+            </form>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden fade-in">
+            <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                <h3 class="text-sm font-bold text-gray-800 flex items-center gap-2"><i data-lucide="history" class="w-4 h-4 text-indigo-600"></i> History</h3>
+                <button onclick="loadAppHistory()" class="text-indigo-600 text-xs font-semibold hover:text-indigo-700 flex items-center gap-1"><i data-lucide="refresh-cw" class="w-3 h-3"></i> Refresh</button>
+            </div>
+            <div id="historyList" class="divide-y divide-gray-100 max-h-96 overflow-y-auto"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ADMIN DASHBOARD VIEW ===== -->
+<div id="adminView" class="hidden flex-grow flex-col">
+    <header class="bg-slate-900 border-b border-slate-700 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-indigo-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-base font-bold text-white">Admin Portal</h1>
+                    <p class="text-xs text-slate-400 font-medium">Student Account Management</p>
+                </div>
+            </div>
+            <button onclick="logout()" class="text-xs font-semibold text-white bg-red-600 hover:bg-red-700 px-3 py-2 rounded-lg flex items-center gap-1.5 transition">
+                <i data-lucide="log-out" class="w-4 h-4"></i> <span class="hidden sm:inline">Admin Logout</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-4 py-6 flex-grow pb-24">
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden fade-in">
+            <div class="p-4 border-b border-gray-100 flex items-center justify-between bg-gray-50">
+                <h3 class="font-bold text-gray-800 flex items-center gap-2 text-sm"><i data-lucide="users" class="w-4 h-4 text-indigo-600"></i> All Student Accounts</h3>
+                <button onclick="loadAdminData()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 bg-white border border-gray-200 px-3 py-1.5 rounded-md flex items-center gap-1">
+                    <i data-lucide="refresh-cw" class="w-3 h-3"></i> Refresh
+                </button>
+            </div>
+            <div class="overflow-x-auto scrollbar-hide">
+                <table class="min-w-full text-sm">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-3 text-left font-bold text-gray-600 text-xs uppercase">Roll</th>
+                            <th class="px-4 py-3 text-left font-bold text-gray-600 text-xs uppercase">Name</th>
+                            <th class="px-4 py-3 text-left font-bold text-gray-600 text-xs uppercase">Session</th>
+                            <th class="px-4 py-3 text-left font-bold text-gray-600 text-xs uppercase">Password</th>
+                            <th class="px-4 py-3 text-center font-bold text-gray-600 text-xs uppercase">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminStudentTable" class="divide-y divide-gray-100">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- ===== FOOTER ===== -->
 <footer class="bg-slate-900 text-slate-400 py-4 text-center text-xs mt-auto safe-bottom">
-<p>© 2026 Ideal Coaching Center</p>
-<p class="mt-1">Developed by <a href="http://shad.iam.bd/" target="_blank" class="text-slate-300 hover:text-white font-semibold">Shahrim Ahammed Shad</a></p>
+    <p>© 2026 Ideal Coaching Center</p>
+    <p class="mt-1">Developed by <a href="http://shad.iam.bd/" target="_blank" class="text-slate-300 hover:text-white font-semibold">Shahrim Ahammed Shad</a></p>
 </footer>
 
 <script>
@@ -364,97 +439,46 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-auth.signInAnonymously().catch((error) => {
-    console.error("Anonymous login failed:", error);
-});
+auth.signInAnonymously().catch((error) => console.error("Anonymous login failed:", error));
 
-let pendingAction = '';
 let currentStudent = null;
 let attRecords = [];
 let payRecords = [];
+let adminEditingRoll = null;
 
-document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); });
-
-// ==========================================
-// ROLL MODAL
-// ==========================================
-function openRollModal(action) {
-    pendingAction = action;
-    document.getElementById('rollInput').value = '';
-    document.getElementById('modalError').classList.add('hidden');
-    
-    let title = 'Enter Roll';
-    if (action === 'attendance') title = 'View Attendance';
-    else if (action === 'payment') title = 'View Payments';
-    else if (action === 'application') title = 'Apply for Leave / Late';
-    
-    document.getElementById('modalTitle').textContent = title;
-    const modal = document.getElementById('rollModal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    setTimeout(() => document.getElementById('rollInput').focus(), 300);
-}
-
-function closeModal() {
-    document.getElementById('rollModal').classList.add('hidden');
-    document.getElementById('rollModal').classList.remove('flex');
-}
-
-document.getElementById('rollInput').addEventListener('keypress', function(e) {
-    if (e.key === 'Enter') submitRoll();
+document.addEventListener('DOMContentLoaded', () => { 
+    lucide.createIcons(); 
+    checkSession();
 });
 
-async function submitRoll() {
-    const roll = document.getElementById('rollInput').value.trim();
-    const errEl = document.getElementById('modalError');
-    const btn = document.getElementById('modalSubmitBtn');
-
-    if (roll.length !== 6 || isNaN(roll)) {
-        errEl.textContent = 'Roll must be exactly 6 digits.';
-        errEl.classList.remove('hidden');
+// ==========================================
+// SESSION & NAVIGATION
+// ==========================================
+async function checkSession() {
+    const isAdmin = localStorage.getItem('icc_admin_logged_in') === 'true';
+    if (isAdmin) {
+        showAdminDashboard();
         return;
     }
 
-    errEl.classList.add('hidden');
-    btn.innerHTML = '<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Loading...</span>';
-    btn.disabled = true;
-
-    try {
-        const doc = await db.collection('students').doc(roll).get();
-        if (!doc.exists) {
-            errEl.textContent = 'No student found with this roll.';
-            errEl.classList.remove('hidden');
-            return;
+    const savedRoll = localStorage.getItem('icc_logged_in_roll');
+    if (savedRoll) {
+        showLoading();
+        try {
+            const doc = await db.collection('students').doc(savedRoll).get();
+            if (doc.exists) {
+                currentStudent = { roll: savedRoll, ...doc.data() };
+                await loadDashboardData();
+                showDashboard();
+            } else {
+                logout();
+            }
+        } catch (err) {
+            console.error("Session check failed:", err);
+            logout();
         }
-
-        currentStudent = { roll: roll, ...doc.data() };
-        const action = pendingAction;
-        pendingAction = '';
-        closeModal();
-
-        if (action === 'attendance') await showAttendancePage();
-        else if (action === 'payment') await showPaymentPage();
-        else if (action === 'application') await showApplicationPage();
-
-    } catch (err) {
-        errEl.textContent = 'Error: ' + err.message;
-        errEl.classList.remove('hidden');
-    } finally {
-        btn.innerHTML = '<span>Continue</span>';
-        btn.disabled = false;
+        hideLoading();
     }
-}
-
-function goHome() {
-    document.getElementById('homePage').style.display = '';
-    document.getElementById('attendancePage').style.display = 'none';
-    document.getElementById('attendancePage').classList.remove('flex');
-    document.getElementById('paymentPage').style.display = 'none';
-    document.getElementById('paymentPage').classList.remove('flex');
-    document.getElementById('applicationPage').style.display = 'none';
-    document.getElementById('applicationPage').classList.remove('flex');
-    currentStudent = null; attRecords = []; payRecords = [];
-    window.scrollTo(0, 0);
 }
 
 function showLoading() {
@@ -466,274 +490,336 @@ function hideLoading() {
     document.getElementById('loadingOverlay').classList.remove('flex');
 }
 
-// ==========================================
-// HELPER FUNCTIONS
-// ==========================================
-function getMonthlyFee(student) {
-    if (student.monthlyFee !== undefined && student.monthlyFee !== null && student.monthlyFee !== '') {
-        return Number(student.monthlyFee);
-    }
-    return 1500;
-}
-
-function isCycleStarted(student) {
-    if (!student.startDate) return true;
-    const startDate = new Date(student.startDate);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    startDate.setHours(0, 0, 0, 0);
-    return startDate <= today;
-}
-
-function calculateExpectedTuition(student, targetMonth, adjustmentsMap) {
-    const fee = getMonthlyFee(student);
-    const startDate = new Date(student.startDate || student.joiningDate);
-    const [y, m] = targetMonth.split('-').map(Number);
-    const end = new Date(y, m, 0);
-    let expected = 0;
-    let current = new Date(startDate.getFullYear(), startDate.getMonth(), 1);
-    const today = new Date(); today.setHours(0,0,0,0);
-
-    while (current <= end) {
-        const cy = current.getFullYear(), cm = current.getMonth();
-        const mStr = `${cy}-${String(cm + 1).padStart(2, '0')}`;
-        const adj = adjustmentsMap[mStr];
-        const cycleDay = startDate.getDate();
-        const cycleDateThisMonth = new Date(cy, cm, cycleDay);
-        cycleDateThisMonth.setHours(0,0,0,0);
-        
-        if (today < cycleDateThisMonth) {
-            current.setMonth(current.getMonth() + 1);
-            continue;
-        }
-        
-        if (adj) {
-            if (adj.type === "Hold" || adj.type === "Full Waiver") {
-                // Skip
-            } else if (adj.type === "Partial Waiver" || adj.type === "Discount") {
-                expected += Math.max(0, fee - (adj.amount || 0));
-            } else {
-                expected += fee;
-            }
-        } else {
-            expected += fee;
-        }
-        current.setMonth(current.getMonth() + 1);
-    }
-    return expected;
-}
-
-function calculateCurrentMonthBill(student, targetMonth, adjustmentsMap) {
-    const fee = getMonthlyFee(student);
-    const startDate = new Date(student.startDate || student.joiningDate);
-    const cycleDay = startDate.getDate();
-    const today = new Date(); today.setHours(0,0,0,0);
-    const [y, m] = targetMonth.split('-').map(Number);
-    const cycleDateThisMonth = new Date(y, m - 1, cycleDay);
-    cycleDateThisMonth.setHours(0,0,0,0);
-    
-    if (today < cycleDateThisMonth) return 0;
-    const joinDate = new Date(student.startDate || student.joiningDate);
-    if (joinDate > new Date(y, m - 1, 1)) return 0;
-    
-    const adj = adjustmentsMap[targetMonth];
-    if (adj) {
-        if (adj.type === "Hold" || adj.type === "Full Waiver") return 0;
-        else if (adj.type === "Partial Waiver" || adj.type === "Discount") return Math.max(0, fee - (adj.amount || 0));
-    }
-    return fee;
-}
-
-// ==========================================
-// ATTENDANCE PAGE
-// ==========================================
-async function showAttendancePage() {
-    showLoading();
-    document.getElementById('homePage').style.display = 'none';
-    document.getElementById('paymentPage').style.display = 'none';
-    document.getElementById('paymentPage').classList.remove('flex');
-    document.getElementById('applicationPage').style.display = 'none';
-    document.getElementById('applicationPage').classList.remove('flex');
-    document.getElementById('attendancePage').style.display = 'flex';
-    document.getElementById('attendancePage').classList.add('flex');
+function showDashboard() {
+    document.getElementById('loginView').classList.add('hidden');
+    document.getElementById('adminView').classList.add('hidden');
+    document.getElementById('fullAttendanceView').classList.add('hidden');
+    document.getElementById('fullPaymentView').classList.add('hidden');
+    document.getElementById('fullApplicationView').classList.add('hidden');
+    document.getElementById('dashboardView').classList.remove('hidden');
+    document.getElementById('dashboardView').classList.add('flex');
     window.scrollTo(0, 0);
-
-    document.getElementById('attName').textContent = currentStudent.name;
-    document.getElementById('attInfo').textContent = 'Roll: ' + currentStudent.roll + ' | ' + currentStudent.session;
-
-    try {
-        const snap = await db.collection('attendance').where('roll', '==', currentStudent.roll).get();
-        attRecords = [];
-        snap.forEach(d => attRecords.push(d.data()));
-        attRecords.sort((a, b) => b.date.localeCompare(a.date));
-        renderAttendance();
-    } catch (err) {
-        document.getElementById('attTable').innerHTML = '<tr><td colspan="3" class="text-center py-6 text-red-500">Error: ' + err.message + '</td></tr>';
-    }
-    hideLoading();
     lucide.createIcons();
 }
 
-function renderLastAttendance() {
-    const card = document.getElementById('lastAttCard');
-    const statusEl = document.getElementById('lastAttStatus');
-    const dateEl = document.getElementById('lastAttDate');
+function showFullView(type) {
+    document.getElementById('dashboardView').classList.add('hidden');
+    document.getElementById('dashboardView').classList.remove('flex');
+    
+    if (type === 'attendance') {
+        document.getElementById('fullAttendanceView').classList.remove('hidden');
+        document.getElementById('fullAttendanceView').classList.add('flex');
+        renderFullAttendance();
+    } else if (type === 'payment') {
+        document.getElementById('fullPaymentView').classList.remove('hidden');
+        document.getElementById('fullPaymentView').classList.add('flex');
+        renderFullPayments();
+    } else if (type === 'application') {
+        document.getElementById('fullApplicationView').classList.remove('hidden');
+        document.getElementById('fullApplicationView').classList.add('flex');
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('leaveDate').value = today;
+        document.getElementById('lateDate').value = today;
+        hideAppForms();
+        loadAppHistory();
+    }
+    window.scrollTo(0, 0);
+    lucide.createIcons();
+}
 
-    if (attRecords.length === 0) {
-        card.className = 'rounded-xl p-5 border-2 text-center bg-gray-50 border-gray-200 fade-in';
-        statusEl.textContent = 'No Records';
-        statusEl.className = 'text-2xl font-black mb-1 text-gray-400';
-        dateEl.textContent = 'No attendance entries found';
-        dateEl.className = 'text-xs font-medium text-gray-400';
+function showAdminDashboard() {
+    document.getElementById('loginView').classList.add('hidden');
+    document.getElementById('dashboardView').classList.add('hidden');
+    document.getElementById('adminView').classList.remove('hidden');
+    document.getElementById('adminView').classList.add('flex');
+    loadAdminData();
+    window.scrollTo(0, 0);
+    lucide.createIcons();
+}
+
+function logout() {
+    localStorage.removeItem('icc_logged_in_roll');
+    localStorage.removeItem('icc_admin_logged_in');
+    currentStudent = null;
+    attRecords = [];
+    payRecords = [];
+    
+    document.getElementById('dashboardView').classList.add('hidden');
+    document.getElementById('dashboardView').classList.remove('flex');
+    document.getElementById('adminView').classList.add('hidden');
+    document.getElementById('adminView').classList.remove('flex');
+    document.getElementById('fullAttendanceView').classList.add('hidden');
+    document.getElementById('fullPaymentView').classList.add('hidden');
+    document.getElementById('fullApplicationView').classList.add('hidden');
+    document.getElementById('loginView').classList.remove('hidden');
+    
+    document.getElementById('loginRoll').value = '';
+    document.getElementById('loginPassword').value = '';
+    document.getElementById('loginPasswordContainer').classList.add('hidden');
+    document.getElementById('loginError').classList.add('hidden');
+    
+    lucide.createIcons();
+}
+
+// ==========================================
+// LOGIN LOGIC - FIXED ADMIN CHECK
+// ==========================================
+async function handleLogin() {
+    const roll = document.getElementById('loginRoll').value.trim();
+    const passwordInput = document.getElementById('loginPassword').value.trim();
+    const errEl = document.getElementById('loginError');
+    const btn = document.getElementById('loginBtn');
+
+    if (roll.length !== 6 || isNaN(roll)) {
+        errEl.textContent = 'Roll must be exactly 6 digits.';
+        errEl.classList.remove('hidden');
         return;
     }
 
-    const lastRecord = attRecords[0];
-    const lastDate = new Date(lastRecord.date);
-    const formattedDate = lastDate.toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    errEl.classList.add('hidden');
 
-    if (lastRecord.status === 'Present') {
-        card.className = 'rounded-xl p-5 border-2 text-center bg-emerald-50 border-emerald-200 fade-in';
-        statusEl.textContent = '✓ PRESENT';
-        statusEl.className = 'text-3xl sm:text-4xl font-black mb-1 text-emerald-600';
-        dateEl.textContent = formattedDate;
-        dateEl.className = 'text-xs font-medium text-emerald-600';
-    } else if (lastRecord.status === 'Late') {
-        card.className = 'rounded-xl p-5 border-2 text-center bg-amber-50 border-amber-200 fade-in';
-        statusEl.textContent = '⚠ LATE';
-        statusEl.className = 'text-3xl sm:text-4xl font-black mb-1 text-amber-600';
-        dateEl.textContent = formattedDate;
-        dateEl.className = 'text-xs font-medium text-amber-600';
-    } else if (lastRecord.status === 'Leave') {
-        card.className = 'rounded-xl p-5 border-2 text-center bg-purple-50 border-purple-200 fade-in';
-        statusEl.textContent = '🏖️ LEAVE';
-        statusEl.className = 'text-3xl sm:text-4xl font-black mb-1 text-purple-600';
-        dateEl.textContent = formattedDate;
-        dateEl.className = 'text-xs font-medium text-purple-600';
-    } else {
-        card.className = 'rounded-xl p-5 border-2 text-center bg-red-50 border-red-200 fade-in';
-        statusEl.textContent = '✗ ABSENT';
-        statusEl.className = 'text-3xl sm:text-4xl font-black mb-1 text-red-600';
-        dateEl.textContent = formattedDate;
-        dateEl.className = 'text-xs font-medium text-red-600';
+    // ADMIN CHECK - আগেই করতে হবে, student lookup-এর আগে
+    if (roll === '112231') {
+        if (passwordInput === '752002') {
+            btn.innerHTML = '<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                localStorage.setItem('icc_admin_logged_in', 'true');
+                showAdminDashboard();
+                btn.innerHTML = '<span>Continue</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
+                btn.disabled = false;
+                lucide.createIcons();
+            }, 500);
+            return;
+        } else {
+            // Password field দেখাব যদি hidden থাকে
+            document.getElementById('loginPasswordContainer').classList.remove('hidden');
+            document.getElementById('loginPassword').focus();
+            errEl.textContent = 'Please enter admin password.';
+            errEl.classList.remove('hidden');
+            lucide.createIcons();
+            return;
+        }
+    }
+
+    // Student login
+    btn.innerHTML = '<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+    btn.disabled = true;
+
+    try {
+        const doc = await db.collection('students').doc(roll).get();
+        if (!doc.exists) {
+            errEl.textContent = 'No student found with this roll.';
+            errEl.classList.remove('hidden');
+            return;
+        }
+
+        currentStudent = { roll: roll, ...doc.data() };
+
+        if (!currentStudent.password) {
+            document.getElementById('setPassStudentName').textContent = currentStudent.name;
+            document.getElementById('setPasswordModal').classList.remove('hidden');
+            document.getElementById('setPasswordModal').classList.add('flex');
+            document.getElementById('setPassNew').focus();
+        } else {
+            if (passwordInput === currentStudent.password) {
+                localStorage.setItem('icc_logged_in_roll', currentStudent.roll);
+                await loadDashboardData();
+                showDashboard();
+            } else {
+                errEl.textContent = 'Incorrect password.';
+                errEl.classList.remove('hidden');
+                document.getElementById('loginPasswordContainer').classList.remove('hidden');
+                document.getElementById('loginPassword').focus();
+            }
+        }
+    } catch (err) {
+        errEl.textContent = 'Error: ' + err.message;
+        errEl.classList.remove('hidden');
+    } finally {
+        btn.innerHTML = '<span>Continue</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
+        btn.disabled = false;
+        lucide.createIcons();
     }
 }
 
-function renderAttendance() {
-    const total = attRecords.length;
-    const presents = attRecords.filter(r => r.status === 'Present').length;
-    const lates = attRecords.filter(r => r.status === 'Late').length;
-    const absents = attRecords.filter(r => r.status === 'Absent').length;
-    const leaves = attRecords.filter(r => r.status === 'Leave').length;
-    
-    const effectiveDays = total - leaves;
-    const rate = effectiveDays > 0 ? (((presents + lates) / effectiveDays) * 100).toFixed(1) : '0.0';
+document.getElementById('loginRoll').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        handleLogin();
+    }
+});
+document.getElementById('loginPassword').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') handleLogin();
+});
 
-    document.getElementById('attPresent').textContent = presents;
-    document.getElementById('attLate').textContent = lates;
-    document.getElementById('attAbsent').textContent = absents;
-    document.getElementById('attLeave').textContent = leaves;
-    document.getElementById('attRate').textContent = rate + '%';
-
-    renderLastAttendance();
-    renderMonthlySummary();
-
-    const grid = document.getElementById('dailyGrid');
-    grid.innerHTML = '';
-    attRecords.slice(0, 30).forEach(r => {
-        const d = new Date(r.date);
-        let bg, tc, label;
-        if (r.status === 'Present') { bg = 'bg-emerald-50 border-emerald-200'; tc = 'text-emerald-700'; label = 'P'; }
-        else if (r.status === 'Late') { bg = 'bg-amber-50 border-amber-200'; tc = 'text-amber-700'; label = 'L'; }
-        else if (r.status === 'Leave') { bg = 'bg-purple-50 border-purple-200'; tc = 'text-purple-700'; label = 'LV'; }
-        else { bg = 'bg-red-50 border-red-200'; tc = 'text-red-700'; label = 'A'; }
-        grid.innerHTML += '<div class="' + bg + ' border rounded-lg p-2 text-center"><div class="text-base sm:text-lg font-black ' + tc + '">' + d.getDate() + '</div><div class="text-[9px] sm:text-[10px] ' + tc + ' font-bold uppercase">' + d.toLocaleString('en',{month:'short'}) + '</div><div class="text-[10px] sm:text-xs font-black ' + tc + '">' + label + '</div></div>';
-    });
-    if (attRecords.length === 0) grid.innerHTML = '<p class="col-span-full text-center text-gray-400 py-6 text-sm">No records.</p>';
-
-    const table = document.getElementById('attTable');
-    table.innerHTML = '';
-    attRecords.forEach(r => {
-        const d = new Date(r.date);
-        const day = d.toLocaleString('en', { weekday: 'short' });
-        const fDate = d.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' });
-        let badge, statusText;
-        if (r.status === 'Present') { badge = 'bg-emerald-100 text-emerald-700'; statusText = 'Present'; }
-        else if (r.status === 'Late') { badge = 'bg-amber-100 text-amber-700'; statusText = 'Late'; }
-        else if (r.status === 'Leave') { badge = 'bg-purple-100 text-purple-700'; statusText = '🏖️ Leave (Approved)'; }
-        else { badge = 'bg-red-100 text-red-700'; statusText = 'Absent'; }
-        table.innerHTML += '<tr><td class="px-4 py-3 font-medium text-gray-800 whitespace-nowrap">' + fDate + '</td><td class="px-4 py-3 text-gray-500 whitespace-nowrap">' + day + '</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-1 text-[10px] sm:text-xs font-bold rounded-full ' + badge + '">' + statusText + '</span></td></tr>';
-    });
-    if (attRecords.length === 0) table.innerHTML = '<tr><td colspan="3" class="text-center py-6 text-gray-400 text-sm">No records.</td></tr>';
+function closeSetPasswordModal() {
+    document.getElementById('setPasswordModal').classList.add('hidden');
+    document.getElementById('setPasswordModal').classList.remove('flex');
+    currentStudent = null;
+    document.getElementById('loginRoll').value = '';
 }
 
-function renderMonthlySummary() {
-    const container = document.getElementById('monthlySummary');
-    container.innerHTML = '';
-    if (attRecords.length === 0) { container.innerHTML = '<p class="text-gray-400 text-center py-4 text-sm">No records.</p>'; return; }
+async function submitSetPassword() {
+    const newPass = document.getElementById('setPassNew').value.trim();
+    const confirmPass = document.getElementById('setPassConfirm').value.trim();
+    const errEl = document.getElementById('setPassError');
+    const btn = document.getElementById('setPassSubmitBtn');
 
-    const months = {};
-    attRecords.forEach(r => {
-        const monthKey = r.date.substring(0, 7);
-        if (!months[monthKey]) months[monthKey] = { present: 0, late: 0, absent: 0, leave: 0, total: 0 };
-        months[monthKey].total++;
-        if (r.status === 'Present') months[monthKey].present++;
-        else if (r.status === 'Late') months[monthKey].late++;
-        else if (r.status === 'Absent') months[monthKey].absent++;
-        else if (r.status === 'Leave') months[monthKey].leave++;
-    });
+    if (!newPass || !confirmPass) {
+        errEl.textContent = 'All fields are required.';
+        errEl.classList.remove('hidden');
+        return;
+    }
+    if (newPass !== confirmPass) {
+        errEl.textContent = 'Passwords do not match.';
+        errEl.classList.remove('hidden');
+        return;
+    }
+    if (newPass.length < 4) {
+        errEl.textContent = 'Password must be at least 4 characters.';
+        errEl.classList.remove('hidden');
+        return;
+    }
 
-    const sortedMonths = Object.keys(months).sort((a, b) => b.localeCompare(a));
-    sortedMonths.forEach(monthKey => {
-        const data = months[monthKey];
-        const attended = data.present + data.late;
-        const effectiveDays = data.total - data.leave;
-        const rate = effectiveDays > 0 ? ((attended / effectiveDays) * 100).toFixed(0) : 0;
-        const monthName = new Date(monthKey + '-01').toLocaleString('en', { month: 'long', year: 'numeric' });
-        let rateColor = 'text-emerald-600', barColor = 'bg-emerald-500';
-        if (rate < 60) { rateColor = 'text-red-600'; barColor = 'bg-red-500'; }
-        else if (rate < 80) { rateColor = 'text-amber-600'; barColor = 'bg-amber-500'; }
-        container.innerHTML += '<div class="border border-gray-100 rounded-lg p-3 sm:p-4 bg-gray-50/50"><div class="flex items-center justify-between mb-2"><h5 class="font-bold text-gray-800 text-sm">' + monthName + '</h5><span class="text-sm font-black ' + rateColor + '">' + rate + '%</span></div><div class="w-full bg-gray-200 h-1.5 rounded-full mb-3 overflow-hidden"><div class="' + barColor + ' h-1.5 rounded-full" style="width: ' + rate + '%"></div></div><div class="grid grid-cols-5 gap-2 text-center"><div><p class="text-base sm:text-lg font-black text-gray-900">' + attended + '</p><p class="text-[9px] sm:text-[10px] text-gray-500 uppercase font-bold">Attended</p></div><div><p class="text-base sm:text-lg font-black text-emerald-600">' + data.present + '</p><p class="text-[9px] sm:text-[10px] text-gray-500 uppercase font-bold">Present</p></div><div><p class="text-base sm:text-lg font-black text-amber-600">' + data.late + '</p><p class="text-[9px] sm:text-[10px] text-gray-500 uppercase font-bold">Late</p></div><div><p class="text-base sm:text-lg font-black text-red-600">' + data.absent + '</p><p class="text-[9px] sm:text-[10px] text-gray-500 uppercase font-bold">Absent</p></div><div><p class="text-base sm:text-lg font-black text-purple-600">' + data.leave + '</p><p class="text-[9px] sm:text-[10px] text-gray-500 uppercase font-bold">Leave</p></div></div></div>';
-    });
-}
-
-// ==========================================
-// PAYMENT PAGE
-// ==========================================
-async function showPaymentPage() {
-    showLoading();
-    document.getElementById('homePage').style.display = 'none';
-    document.getElementById('attendancePage').style.display = 'none';
-    document.getElementById('attendancePage').classList.remove('flex');
-    document.getElementById('applicationPage').style.display = 'none';
-    document.getElementById('applicationPage').classList.remove('flex');
-    document.getElementById('paymentPage').style.display = 'flex';
-    document.getElementById('paymentPage').classList.add('flex');
-    window.scrollTo(0, 0);
-
-    const monthlyFee = getMonthlyFee(currentStudent);
-    const cycleStarted = isCycleStarted(currentStudent);
-
-    document.getElementById('payName').textContent = currentStudent.name;
-    let infoText = 'Roll: ' + currentStudent.roll + ' | ' + currentStudent.session;
-    if (currentStudent.startDate) infoText += ' | Start: ' + currentStudent.startDate;
-    infoText += ' | Fee: ৳' + monthlyFee;
-    document.getElementById('payInfo').textContent = infoText;
-    document.getElementById('payMonthly').textContent = '৳' + monthlyFee;
-
-    const banner = document.getElementById('cycleNotStartedBanner');
-    if (!cycleStarted && banner) {
-        banner.classList.remove('hidden');
-        const startDate = new Date(currentStudent.startDate);
-        document.getElementById('cycleStartInfo').textContent = 'Billing starts on ' + startDate.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' });
-    } else if (banner) { banner.classList.add('hidden'); }
+    errEl.classList.add('hidden');
+    btn.innerHTML = '<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+    btn.disabled = true;
 
     try {
-        const curMonth = new Date().toISOString().substring(0, 7);
-        const [paySnap, penSnap, adjSnap] = await Promise.all([
+        await db.collection('students').doc(currentStudent.roll).update({ password: newPass });
+        currentStudent.password = newPass;
+        localStorage.setItem('icc_logged_in_roll', currentStudent.roll);
+        
+        closeSetPasswordModal();
+        await loadDashboardData();
+        showDashboard();
+    } catch (err) {
+        errEl.textContent = 'Error saving: ' + err.message;
+        errEl.classList.remove('hidden');
+    } finally {
+        btn.innerHTML = '<span>Set Password & Login</span>';
+        btn.disabled = false;
+    }
+}
+
+// ==========================================
+// ADMIN FUNCTIONS
+// ==========================================
+async function loadAdminData() {
+    showLoading();
+    const tbody = document.getElementById('adminStudentTable');
+    tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-gray-500 text-sm flex items-center justify-center gap-2"><div class="w-4 h-4 border-2 border-gray-300 border-t-gray-600 rounded-full spinner"></div> Loading students...</td></tr>';
+
+    try {
+        const snapshot = await db.collection('students').orderBy('roll').get();
+        tbody.innerHTML = '';
+        
+        if (snapshot.empty) {
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-gray-500 text-sm">No student records found.</td></tr>';
+            return;
+        }
+
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            const roll = doc.id;
+            const passDisplay = data.password ? `<span class="font-mono text-xs bg-gray-100 px-2 py-1 rounded text-gray-700">${data.password}</span>` : `<span class="text-xs text-red-500 font-semibold">Not Set</span>`;
+            
+            tbody.innerHTML += `
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="px-4 py-3 font-bold text-gray-900 font-mono">${roll}</td>
+                    <td class="px-4 py-3 font-medium text-gray-800">${data.name || 'N/A'}</td>
+                    <td class="px-4 py-3 text-gray-600 text-xs">${data.session || 'N/A'}</td>
+                    <td class="px-4 py-3">${passDisplay}</td>
+                    <td class="px-4 py-3 text-center">
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="openAdminEditModal('${roll}', '${(data.name || 'Student').replace(/'/g, "\\'")}', '${data.password || ''}')" class="text-xs bg-indigo-50 text-indigo-600 hover:bg-indigo-100 px-3 py-1.5 rounded-md font-semibold transition flex items-center gap-1">
+                                <i data-lucide="edit-3" class="w-3 h-3"></i> Edit
+                            </button>
+                            <button onclick="deleteStudentRecord('${roll}', '${(data.name || 'Student').replace(/'/g, "\\'")}')" class="text-xs bg-red-50 text-red-600 hover:bg-red-100 px-3 py-1.5 rounded-md font-semibold transition flex items-center gap-1">
+                                <i data-lucide="trash-2" class="w-3 h-3"></i> Delete
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+        lucide.createIcons();
+    } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-red-500 text-sm">Error loading data: ${err.message}</td></tr>`;
+    }
+    hideLoading();
+}
+
+function openAdminEditModal(roll, name, currentPass) {
+    adminEditingRoll = roll;
+    document.getElementById('adminEditStudentName').textContent = name;
+    document.getElementById('adminEditStudentRoll').textContent = roll;
+    document.getElementById('adminNewPass').value = currentPass;
+    document.getElementById('adminEditError').classList.add('hidden');
+    
+    document.getElementById('adminEditModal').classList.remove('hidden');
+    document.getElementById('adminEditModal').classList.add('flex');
+}
+
+function closeAdminEditModal() {
+    document.getElementById('adminEditModal').classList.add('hidden');
+    document.getElementById('adminEditModal').classList.remove('flex');
+    adminEditingRoll = null;
+}
+
+async function saveAdminEdit() {
+    const newPass = document.getElementById('adminNewPass').value.trim();
+    const errEl = document.getElementById('adminEditError');
+
+    if (!newPass || newPass.length < 4) {
+        errEl.textContent = 'Password must be at least 4 characters.';
+        errEl.classList.remove('hidden');
+        return;
+    }
+
+    try {
+        await db.collection('students').doc(adminEditingRoll).update({ password: newPass });
+        closeAdminEditModal();
+        loadAdminData();
+        alert('Password updated successfully!');
+    } catch (err) {
+        errEl.textContent = 'Error: ' + err.message;
+        errEl.classList.remove('hidden');
+    }
+}
+
+async function deleteStudentRecord(roll, name) {
+    if (confirm(`⚠️ WARNING: Are you sure you want to DELETE the account for "${name}" (Roll: ${roll})?\n\nThis action cannot be undone and will remove all their data.`)) {
+        showLoading();
+        try {
+            await db.collection('students').doc(roll).delete();
+            loadAdminData();
+            alert('Student record deleted successfully.');
+        } catch (err) {
+            alert('Error deleting record: ' + err.message);
+            hideLoading();
+        }
+    }
+}
+
+// ==========================================
+// STUDENT DASHBOARD DATA LOADING
+// ==========================================
+async function loadDashboardData() {
+    showLoading();
+    document.getElementById('dashWelcomeName').textContent = 'Welcome, ' + (currentStudent.name ? currentStudent.name.split(' ')[0] : 'Student') + '!';
+    document.getElementById('dashStudentInfo').textContent = 'Roll: ' + currentStudent.roll + ' | ' + (currentStudent.session || 'N/A');
+
+    try {
+        const attSnap = await db.collection('attendance').where('roll', '==', currentStudent.roll).get();
+        attRecords = [];
+        attSnap.forEach(d => attRecords.push(d.data()));
+        attRecords.sort((a, b) => b.date.localeCompare(a.date));
+
+        const [paySnap, penSnap] = await Promise.all([
             db.collection('payments').where('roll', '==', currentStudent.roll).get(),
-            db.collection('penalties').where('roll', '==', currentStudent.roll).get(),
-            db.collection('adjustments').where('roll', '==', currentStudent.roll).get()
+            db.collection('penalties').where('roll', '==', currentStudent.roll).get()
         ]);
 
         payRecords = [];
@@ -745,295 +831,269 @@ async function showPaymentPage() {
         });
         payRecords.sort((a, b) => (b.paymentDate || '').localeCompare(a.paymentDate || ''));
 
-        let totalPenaltyAmount = 0;
         let totalPenaltyDue = 0;
         penSnap.forEach(d => {
             const data = d.data();
-            const amount = data.amount || 0;
-            const paid = data.paidAmount || 0;
-            const exempted = data.exemptedAmount || 0;
-            const due = data.dueAmount !== undefined ? data.dueAmount : (amount - paid - exempted);
-            totalPenaltyAmount += amount;
+            const due = data.dueAmount !== undefined ? data.dueAmount : ((data.amount || 0) - (data.paidAmount || 0) - (data.exemptedAmount || 0));
             totalPenaltyDue += Math.max(0, due);
         });
 
-        const adjustmentsMap = {};
-        adjSnap.forEach(d => {
-            const data = d.data();
-            adjustmentsMap[data.month] = data;
-        });
+        const total = attRecords.length;
+        const presents = attRecords.filter(r => r.status === 'Present').length;
+        const lates = attRecords.filter(r => r.status === 'Late').length;
+        const leaves = attRecords.filter(r => r.status === 'Leave').length;
+        const effectiveDays = total - leaves;
+        const rate = effectiveDays > 0 ? (((presents + lates) / effectiveDays) * 100).toFixed(0) : '0';
 
-        const expectedTuition = calculateExpectedTuition(currentStudent, curMonth, adjustmentsMap);
-        const currentMonthBill = calculateCurrentMonthBill(currentStudent, curMonth, adjustmentsMap);
-        const totalDue = expectedTuition + totalPenaltyDue - totalPaid;
-        const previousDue = expectedTuition - currentMonthBill - totalPaid;
-        const totalToPay = currentMonthBill + Math.max(0, previousDue) + totalPenaltyDue;
+        document.getElementById('dashAttRate').textContent = rate + '%';
+        document.getElementById('dashTotalPaid').textContent = '৳' + totalPaid.toLocaleString();
+        document.getElementById('dashTotalDue').textContent = '৳' + totalPenaltyDue.toLocaleString();
 
-        document.getElementById('payTotal').textContent = '৳' + totalPaid.toLocaleString();
-        document.getElementById('payPenalty').textContent = '৳' + totalPenaltyDue.toLocaleString();
-        document.getElementById('payDue').textContent = '৳' + Math.max(0, totalDue).toLocaleString();
-        document.getElementById('payTotalToPay').textContent = '৳' + Math.max(0, totalToPay).toLocaleString();
-
+        const monthlyFee = currentStudent.monthlyFee !== undefined ? Number(currentStudent.monthlyFee) : 1500;
+        const curMonth = new Date().toISOString().substring(0, 7);
         const monthPayments = payRecords.filter(p => p.month === curMonth);
         const monthPaid = monthPayments.reduce((s, p) => s + (p.amount || 0), 0);
-
-        const payStatusEl = document.getElementById('payStatus');
-        const payStatusCardEl = document.getElementById('payStatusCard');
-
-        if (!cycleStarted) {
-            payStatusEl.textContent = 'NOT STARTED';
-            payStatusEl.className = 'text-lg font-black text-blue-600';
-            payStatusCardEl.className = 'bg-blue-50 border-blue-200 rounded-xl p-3 sm:p-4 text-center border-2 fade-in';
-        } else if (monthlyFee === 0) {
-            payStatusEl.textContent = 'NO FEE';
-            payStatusEl.className = 'text-xl font-black text-slate-500';
-            payStatusCardEl.className = 'bg-slate-50 border-slate-200 rounded-xl p-3 sm:p-4 text-center border-2 fade-in';
-        } else if (monthPaid === 0) {
-            payStatusEl.textContent = 'UNPAID';
-            payStatusEl.className = 'text-xl font-black text-red-600';
-            payStatusCardEl.className = 'bg-red-50 border-red-200 rounded-xl p-3 sm:p-4 text-center border-2 fade-in';
-        } else if (monthPaid >= currentMonthBill) {
-            payStatusEl.textContent = 'PAID';
-            payStatusEl.className = 'text-xl font-black text-emerald-600';
-            payStatusCardEl.className = 'bg-emerald-50 border-emerald-200 rounded-xl p-3 sm:p-4 text-center border-2 fade-in';
+        
+        const monthStatusEl = document.getElementById('dashMonthStatus');
+        if (monthPaid === 0) {
+            monthStatusEl.textContent = 'UNPAID';
+            monthStatusEl.className = 'text-lg font-black text-red-600 truncate';
+        } else if (monthPaid >= monthlyFee) {
+            monthStatusEl.textContent = 'PAID';
+            monthStatusEl.className = 'text-lg font-black text-emerald-600 truncate';
         } else {
-            payStatusEl.textContent = 'PARTIAL';
-            payStatusEl.className = 'text-xl font-black text-amber-600';
-            payStatusCardEl.className = 'bg-amber-50 border-amber-200 rounded-xl p-3 sm:p-4 text-center border-2 fade-in';
+            monthStatusEl.textContent = 'PARTIAL';
+            monthStatusEl.className = 'text-lg font-black text-amber-600 truncate';
         }
 
-        renderPayments();
+        renderDashAttTable(attRecords.slice(0, 7));
+        renderDashPayTable(payRecords.slice(0, 5));
+
     } catch (err) {
-        document.getElementById('payTable').innerHTML = '<tr><td colspan="5" class="text-center py-6 text-red-500">Error: ' + err.message + '</td></tr>';
+        console.error("Dashboard load error:", err);
     }
     hideLoading();
     lucide.createIcons();
 }
 
-function renderPayments() {
-    const payTableEl = document.getElementById('payTable');
-    if (!payTableEl) return;
-
-    const monthlyFee = getMonthlyFee(currentStudent);
-    const cycleStarted = isCycleStarted(currentStudent);
-
-    payTableEl.innerHTML = '';
-    if (payRecords.length === 0) {
-        payTableEl.innerHTML = '<tr><td colspan="5" class="text-center py-6 text-gray-400 text-sm">' + (!cycleStarted ? 'Cycle not started.' : 'No payment records found.') + '</td></tr>';
+function renderDashAttTable(records) {
+    const tbody = document.getElementById('dashAttTable');
+    tbody.innerHTML = '';
+    if (records.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" class="text-center py-4 text-gray-400 text-xs">No records found.</td></tr>';
         return;
     }
+    records.forEach(r => {
+        const d = new Date(r.date);
+        const fDate = d.toLocaleDateString('en', { month: 'short', day: 'numeric' });
+        const day = d.toLocaleDateString('en', { weekday: 'short' });
+        let badge = 'bg-gray-100 text-gray-700';
+        if (r.status === 'Present') badge = 'bg-emerald-100 text-emerald-700';
+        else if (r.status === 'Late') badge = 'bg-amber-100 text-amber-700';
+        else if (r.status === 'Leave') badge = 'bg-purple-100 text-purple-700';
+        else if (r.status === 'Absent') badge = 'bg-red-100 text-red-700';
+        
+        tbody.innerHTML += `<tr>
+            <td class="px-4 py-2.5 font-medium text-gray-800 whitespace-nowrap text-xs">${fDate}</td>
+            <td class="px-4 py-2.5 text-gray-500 whitespace-nowrap text-xs">${day}</td>
+            <td class="px-4 py-2.5 text-center"><span class="px-2 py-0.5 text-[10px] font-bold rounded-full ${badge}">${r.status}</span></td>
+        </tr>`;
+    });
+}
 
+function renderDashPayTable(records) {
+    const tbody = document.getElementById('dashPayTable');
+    tbody.innerHTML = '';
+    if (records.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" class="text-center py-4 text-gray-400 text-xs">No records found.</td></tr>';
+        return;
+    }
+    records.forEach(p => {
+        const d = p.paymentDate ? new Date(p.paymentDate) : null;
+        const fDate = d ? d.toLocaleDateString('en', { month: 'short', day: 'numeric' }) : 'N/A';
+        let badge = 'bg-emerald-100 text-emerald-700';
+        let status = p.status || 'Paid';
+        if (status === 'Partial' || (p.feeType === 'Tuition Fee' && p.amount < 1500)) { badge = 'bg-amber-100 text-amber-700'; status = 'Partial'; }
+        else if (status === 'Unpaid') { badge = 'bg-red-100 text-red-700'; }
+        
+        tbody.innerHTML += `<tr>
+            <td class="px-4 py-2.5 font-medium text-gray-800 whitespace-nowrap text-xs">${p.month || 'N/A'}</td>
+            <td class="px-4 py-2.5 text-center font-bold text-gray-900 whitespace-nowrap text-xs">৳${(p.amount || 0).toLocaleString()}</td>
+            <td class="px-4 py-2.5 text-center"><span class="px-2 py-0.5 text-[10px] font-bold rounded-full ${badge}">${status}</span></td>
+        </tr>`;
+    });
+}
+
+function renderFullAttendance() {
+    document.getElementById('attName').textContent = currentStudent.name;
+    document.getElementById('attInfo').textContent = 'Roll: ' + currentStudent.roll + ' | ' + currentStudent.session;
+    const tbody = document.getElementById('fullAttTable');
+    tbody.innerHTML = '';
+    if (attRecords.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" class="text-center py-6 text-gray-400 text-sm">No records.</td></tr>';
+        return;
+    }
+    attRecords.forEach(r => {
+        const d = new Date(r.date);
+        const day = d.toLocaleDateString('en', { weekday: 'short' });
+        const fDate = d.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' });
+        let badge = 'bg-gray-100 text-gray-700';
+        if (r.status === 'Present') badge = 'bg-emerald-100 text-emerald-700';
+        else if (r.status === 'Late') badge = 'bg-amber-100 text-amber-700';
+        else if (r.status === 'Leave') badge = 'bg-purple-100 text-purple-700';
+        else if (r.status === 'Absent') badge = 'bg-red-100 text-red-700';
+        tbody.innerHTML += `<tr><td class="px-4 py-3 font-medium text-gray-800 whitespace-nowrap">${fDate}</td><td class="px-4 py-3 text-gray-500 whitespace-nowrap">${day}</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-1 text-[10px] font-bold rounded-full ${badge}">${r.status}</span></td></tr>`;
+    });
+}
+
+function renderFullPayments() {
+    document.getElementById('payName').textContent = currentStudent.name;
+    document.getElementById('payInfo').textContent = 'Roll: ' + currentStudent.roll + ' | ' + currentStudent.session;
+    const tbody = document.getElementById('fullPayTable');
+    tbody.innerHTML = '';
+    if (payRecords.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-6 text-gray-400 text-sm">No records.</td></tr>';
+        return;
+    }
     payRecords.forEach(p => {
         const d = p.paymentDate ? new Date(p.paymentDate) : null;
         const fDate = d ? d.toLocaleDateString('en', { month: 'short', day: 'numeric', year: '2-digit' }) : 'N/A';
-        let statusText = p.status || 'Paid';
         let badge = 'bg-emerald-100 text-emerald-700';
-        if (p.feeType === 'Tuition Fee' && monthlyFee > 0 && p.amount < monthlyFee) { statusText = 'Partial'; badge = 'bg-amber-100 text-amber-700'; }
-        else if (p.status === 'Partial') { statusText = 'Partial'; badge = 'bg-amber-100 text-amber-700'; }
-        else if (p.status === 'Unpaid') { statusText = 'Unpaid'; badge = 'bg-red-100 text-red-700'; }
-        payTableEl.innerHTML += '<tr><td class="px-4 py-3 font-medium text-gray-800 whitespace-nowrap">' + (p.month || 'N/A') + '</td><td class="px-4 py-3 text-gray-500 whitespace-nowrap">' + fDate + '</td><td class="px-4 py-3 text-center font-bold text-gray-900 whitespace-nowrap">৳' + (p.amount || 0).toLocaleString() + '</td><td class="px-4 py-3 text-gray-500 whitespace-nowrap hidden sm:table-cell">' + (p.feeType || 'Tuition') + '</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-1 text-[10px] sm:text-xs font-bold rounded-full ' + badge + ' whitespace-nowrap">' + statusText + '</span></td></tr>';
+        let status = p.status || 'Paid';
+        if (status === 'Partial' || (p.feeType === 'Tuition Fee' && p.amount < (currentStudent.monthlyFee || 1500))) { badge = 'bg-amber-100 text-amber-700'; status = 'Partial'; }
+        else if (status === 'Unpaid') { badge = 'bg-red-100 text-red-700'; }
+        tbody.innerHTML += `<tr><td class="px-4 py-3 font-medium text-gray-800 whitespace-nowrap">${p.month || 'N/A'}</td><td class="px-4 py-3 text-gray-500 whitespace-nowrap">${fDate}</td><td class="px-4 py-3 text-center font-bold text-gray-900 whitespace-nowrap">৳${(p.amount || 0).toLocaleString()}</td><td class="px-4 py-3 text-center"><span class="px-2.5 py-1 text-[10px] font-bold rounded-full ${badge}">${status}</span></td></tr>`;
     });
 }
 
 // ==========================================
-// ✅ NEW: APPLICATION PAGE (Leave / Late)
+// APPLICATION LOGIC
 // ==========================================
-async function showApplicationPage() {
-    showLoading();
-    document.getElementById('homePage').style.display = 'none';
-    document.getElementById('attendancePage').style.display = 'none';
-    document.getElementById('attendancePage').classList.remove('flex');
-    document.getElementById('paymentPage').style.display = 'none';
-    document.getElementById('paymentPage').classList.remove('flex');
-    document.getElementById('applicationPage').style.display = 'flex';
-    document.getElementById('applicationPage').classList.add('flex');
-    window.scrollTo(0, 0);
-
-    document.getElementById('appName').textContent = currentStudent.name;
-    document.getElementById('appInfo').textContent = 'Roll: ' + currentStudent.roll + ' | ' + currentStudent.session;
-
-    const today = new Date().toISOString().split('T')[0];
-    document.getElementById('leaveDate').value = today;
-    document.getElementById('lateDate').value = today;
-
-    hideAppForms();
-    loadAppHistory();
-    
-    hideLoading();
-    lucide.createIcons();
-}
-
 function showLeaveForm() {
-    hideAppForms();
     document.getElementById('leaveForm').classList.remove('hidden');
+    document.getElementById('lateForm').classList.add('hidden');
     lucide.createIcons();
 }
-
 function showLateForm() {
-    hideAppForms();
     document.getElementById('lateForm').classList.remove('hidden');
+    document.getElementById('leaveForm').classList.add('hidden');
     lucide.createIcons();
 }
-
 function hideAppForms() {
     document.getElementById('leaveForm').classList.add('hidden');
     document.getElementById('lateForm').classList.add('hidden');
 }
 
-// Leave Application Submit
 document.getElementById('leaveApplicationForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const date = document.getElementById('leaveDate').value;
-    const reason = document.getElementById('leaveReason').value.trim();
-    const notes = document.getElementById('leaveNotes').value.trim();
-
-    if (!date || !reason) {
-        alert("Please fill all required fields");
-        return;
-    }
-
     try {
         showLoading();
-        const requestId = `LEAVE_${currentStudent.roll}_${date}_${Date.now()}`;
-        await db.collection('leaveLateRequests').doc(requestId).set({
-            id: requestId,
-            roll: currentStudent.roll,
-            name: currentStudent.name,
-            session: currentStudent.session,
-            type: 'leave',
-            date: date,
-            reason: reason,
-            notes: notes,
-            status: 'pending',
-            appliedAt: firebase.firestore.FieldValue.serverTimestamp(),
-            handledAt: null,
-            handledBy: null
+        const date = document.getElementById('leaveDate').value;
+        await db.collection('leaveLateRequests').add({
+            roll: currentStudent.roll, name: currentStudent.name, session: currentStudent.session,
+            type: 'leave', date: date, reason: document.getElementById('leaveReason').value.trim(),
+            status: 'pending', appliedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-
-        alert("✅ Leave application submitted successfully!\n\nYour request is pending admin approval.\nYou will be notified once it's reviewed.");
+        alert("✅ Leave application submitted!");
         document.getElementById('leaveApplicationForm').reset();
         document.getElementById('leaveDate').value = new Date().toISOString().split('T')[0];
         hideAppForms();
         loadAppHistory();
     } catch (error) {
-        alert("Error submitting application: " + error.message);
-    } finally {
-        hideLoading();
-    }
+        alert("Error: " + error.message);
+    } finally { hideLoading(); }
 });
 
-// Late Application Submit
 document.getElementById('lateApplicationForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const date = document.getElementById('lateDate').value;
-    const reason = document.getElementById('lateReason').value.trim();
-    const notes = document.getElementById('lateNotes').value.trim();
-
-    if (!date || !reason) {
-        alert("Please fill all required fields");
-        return;
-    }
-
     try {
         showLoading();
-        const requestId = `LATE_${currentStudent.roll}_${date}_${Date.now()}`;
-        await db.collection('leaveLateRequests').doc(requestId).set({
-            id: requestId,
-            roll: currentStudent.roll,
-            name: currentStudent.name,
-            session: currentStudent.session,
-            type: 'late',
-            date: date,
-            reason: reason,
-            notes: notes,
-            status: 'pending',
-            appliedAt: firebase.firestore.FieldValue.serverTimestamp(),
-            handledAt: null,
-            handledBy: null
+        const date = document.getElementById('lateDate').value;
+        await db.collection('leaveLateRequests').add({
+            roll: currentStudent.roll, name: currentStudent.name, session: currentStudent.session,
+            type: 'late', date: date, reason: document.getElementById('lateReason').value.trim(),
+            status: 'pending', appliedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-
-        alert("✅ Late application submitted successfully!\n\nYour request is pending admin approval.\nIf approved, your attendance will be marked as Present.");
+        alert("✅ Late application submitted!");
         document.getElementById('lateApplicationForm').reset();
         document.getElementById('lateDate').value = new Date().toISOString().split('T')[0];
         hideAppForms();
         loadAppHistory();
     } catch (error) {
-        alert("Error submitting application: " + error.message);
-    } finally {
-        hideLoading();
-    }
+        alert("Error: " + error.message);
+    } finally { hideLoading(); }
 });
 
-// Load Application History
 async function loadAppHistory() {
     const historyList = document.getElementById('historyList');
-    historyList.innerHTML = '<div class="text-center py-8 text-gray-400 text-sm flex items-center justify-center gap-2"><div class="w-4 h-4 border-2 border-gray-300 border-t-gray-600 rounded-full spinner"></div> Loading...</div>';
-
+    historyList.innerHTML = '<div class="text-center py-6 text-gray-400 text-xs flex items-center justify-center gap-2"><div class="w-4 h-4 border-2 border-gray-300 border-t-gray-600 rounded-full spinner"></div> Loading...</div>';
     try {
-        const snapshot = await db.collection('leaveLateRequests')
-            .where('roll', '==', currentStudent.roll)
-            .orderBy('appliedAt', 'desc')
-            .limit(20)
-            .get();
-
+        const snapshot = await db.collection('leaveLateRequests').where('roll', '==', currentStudent.roll).orderBy('appliedAt', 'desc').limit(10).get();
         if (snapshot.empty) {
-            historyList.innerHTML = '<div class="text-center py-8 text-gray-400 text-sm">No applications found</div>';
+            historyList.innerHTML = '<div class="text-center py-6 text-gray-400 text-xs">No applications found</div>';
             return;
         }
-
         let html = '';
         snapshot.forEach(doc => {
             const data = doc.data();
             const appliedDate = data.appliedAt ? new Date(data.appliedAt.toDate()).toLocaleDateString('en-GB') : 'N/A';
-            const handledDate = data.handledAt ? new Date(data.handledAt.toDate()).toLocaleDateString('en-GB') : '-';
-
             let statusClass = 'bg-gray-100 text-gray-700';
             if (data.status === 'pending') statusClass = 'bg-amber-100 text-amber-700';
             else if (data.status === 'approved') statusClass = 'bg-emerald-100 text-emerald-700';
             else if (data.status === 'rejected') statusClass = 'bg-red-100 text-red-700';
-
-            const icon = data.type === 'leave' ? 'calendar-x' : 'clock';
-            const typeColor = data.type === 'leave' ? 'text-blue-600' : 'text-amber-600';
-            const typeLabel = data.type === 'leave' ? 'Leave' : 'Late';
-
-            html += `
-            <div class="p-4 sm:p-5 hover:bg-gray-50 transition">
-                <div class="flex items-start justify-between mb-2">
-                    <div class="flex items-center gap-2">
-                        <i data-lucide="${icon}" class="w-5 h-5 ${typeColor}"></i>
-                        <span class="font-bold text-gray-800 capitalize">${typeLabel} Application</span>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase ${statusClass}">${data.status}</span>
+            
+            html += `<div class="p-3 hover:bg-gray-50 transition">
+                <div class="flex items-start justify-between mb-1">
+                    <span class="font-bold text-gray-800 text-sm capitalize">${data.type} Application</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${statusClass}">${data.status}</span>
                 </div>
-                <div class="grid grid-cols-2 gap-2 text-sm mb-2">
-                    <div><span class="text-gray-500 text-xs uppercase font-bold">Date:</span> <span class="font-semibold text-gray-800">${data.date}</span></div>
-                    <div><span class="text-gray-500 text-xs uppercase font-bold">Applied:</span> <span class="font-semibold text-gray-800">${appliedDate}</span></div>
-                </div>
-                <div class="text-sm mb-2">
-                    <span class="text-gray-500 text-xs uppercase font-bold">Reason:</span>
-                    <p class="text-gray-700 mt-1 leading-relaxed">${data.reason}</p>
-                </div>
-                ${data.notes ? `<div class="text-sm mb-2"><span class="text-gray-500 text-xs uppercase font-bold">Notes:</span> <span class="text-gray-700">${data.notes}</span></div>` : ''}
-                ${data.status !== 'pending' ? `
-                <div class="text-xs text-gray-500 pt-2 border-t border-gray-100 mt-2">
-                    <span>Handled on: ${handledDate}</span>
-                    ${data.handledBy ? `<span class="ml-2 font-medium">by ${data.handledBy}</span>` : ''}
-                </div>
-                ` : ''}
-            </div>
-            `;
+                <div class="text-xs text-gray-500 mb-1">Date: <span class="font-semibold text-gray-800">${data.date}</span> | Applied: ${appliedDate}</div>
+                <p class="text-xs text-gray-700 leading-relaxed">${data.reason}</p>
+            </div>`;
         });
-
         historyList.innerHTML = html;
-        lucide.createIcons();
     } catch (error) {
-        historyList.innerHTML = `<div class="text-center py-8 text-red-500 text-sm">Error loading history: ${error.message}</div>`;
+        historyList.innerHTML = `<div class="text-center py-6 text-red-500 text-xs">Error: ${error.message}</div>`;
     }
 }
 
 // ==========================================
 // PDF EXPORTS
 // ==========================================
+function exportDashboardPDF() {
+    if (!currentStudent) return;
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    doc.setFontSize(20); doc.setFont('helvetica','bold');
+    doc.text('Ideal Coaching Center', 14, 20);
+    doc.setFontSize(12); doc.setFont('helvetica','normal');
+    doc.text('Dashboard Report - ' + currentStudent.name + ' (' + currentStudent.roll + ')', 14, 28);
+    
+    let yPos = 40;
+    doc.setFontSize(14); doc.setFont('helvetica','bold');
+    doc.text('Recent Attendance', 14, yPos);
+    yPos += 5;
+    doc.autoTable({
+        startY: yPos,
+        head: [['Date','Day','Status']],
+        body: attRecords.slice(0, 15).map(r => [r.date, new Date(r.date).toLocaleDateString('en',{weekday:'short'}), r.status]),
+        theme: 'striped',
+    });
+    
+    yPos = doc.lastAutoTable.finalY + 15;
+    doc.setFontSize(14); doc.setFont('helvetica','bold');
+    doc.text('Recent Payments', 14, yPos);
+    yPos += 5;
+    doc.autoTable({
+        startY: yPos,
+        head: [['Month','Date','Amount','Status']],
+        body: payRecords.slice(0, 10).map(p => [p.month||'N/A', p.paymentDate||'N/A', '৳'+(p.amount||0), p.status||'Paid']),
+        theme: 'striped',
+        didDrawPage: function() { doc.setFontSize(9); doc.setTextColor(100); doc.text('SD/- Shahrim Ahammed Shad <shad.iam.bd>', 14, doc.internal.pageSize.height - 10); }
+    });
+    doc.save('Dashboard_Report_' + currentStudent.roll + '.pdf');
+}
+
 function exportAttPDF() {
     if (!currentStudent || attRecords.length === 0) { alert('No data.'); return; }
     const { jsPDF } = window.jspdf;
@@ -1043,9 +1103,8 @@ function exportAttPDF() {
     doc.setFontSize(12); doc.setFont('helvetica','normal');
     doc.text('Attendance Report - ' + currentStudent.name + ' (' + currentStudent.roll + ')', 14, 28);
     doc.autoTable({
-        startY: 35,
-        head: [['Date','Day','Status']],
-        body: attRecords.map(r => [r.date, new Date(r.date).toLocaleDateString('en',{weekday:'short'}), r.status === 'Leave' ? 'Leave (Approved)' : r.status]),
+        startY: 35, head: [['Date','Day','Status']],
+        body: attRecords.map(r => [r.date, new Date(r.date).toLocaleDateString('en',{weekday:'short'}), r.status]),
         theme: 'striped',
         didDrawPage: function() { doc.setFontSize(9); doc.setTextColor(100); doc.text('SD/- Shahrim Ahammed Shad <shad.iam.bd>', 14, doc.internal.pageSize.height - 10); }
     });
@@ -1060,12 +1119,9 @@ function exportPayPDF() {
     doc.text('Ideal Coaching Center', 14, 20);
     doc.setFontSize(12); doc.setFont('helvetica','normal');
     doc.text('Payment Report - ' + currentStudent.name + ' (' + currentStudent.roll + ')', 14, 28);
-    const total = payRecords.reduce((s,p) => s + (p.amount||0), 0);
-    doc.text('Total Paid: ' + total + ' BDT', 14, 35);
     doc.autoTable({
-        startY: 42,
-        head: [['Month','Date','Amount','Type','Status']],
-        body: payRecords.map(p => [p.month||'N/A', p.paymentDate||'N/A', p.amount||0, p.feeType||'Tuition', p.status||'Paid']),
+        startY: 35, head: [['Month','Date','Amount','Status']],
+        body: payRecords.map(p => [p.month||'N/A', p.paymentDate||'N/A', '৳'+(p.amount||0), p.status||'Paid']),
         theme: 'striped',
         didDrawPage: function() { doc.setFontSize(9); doc.setTextColor(100); doc.text('SD/- Shahrim Ahammed Shad <shad.iam.bd>', 14, doc.internal.pageSize.height - 10); }
     });
